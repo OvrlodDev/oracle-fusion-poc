@@ -1,0 +1,20 @@
+/* Web part: training-catalog */
+.ofx-training-catalog .ofx-training-catalog__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; padding: 1.25rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-training-catalog .ofx-training-catalog__mine { flex: 1; min-width: min(16rem, 100%); }
+.ofx-training-catalog .ofx-training-catalog__mine-title { font-size: 0.875rem; font-weight: 600; }
+.ofx-training-catalog .ofx-training-catalog__mine-sub { margin-bottom: 0.5rem; font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+.ofx-training-catalog .ofx-training-catalog__filters { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.ofx-training-catalog .ofx-training-catalog__filters .ofx-select { width: 11rem; }
+.ofx-training-catalog .ofx-training-catalog__card { display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-training-catalog .ofx-training-catalog__card.is-done { border-color: var(--ofx-success); }
+.ofx-training-catalog .ofx-training-catalog__top { display: flex; align-items: flex-start; justify-content: space-between; }
+.ofx-training-catalog .ofx-training-catalog__icon { display: flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; background: var(--ofx-teal-soft); color: var(--ofx-primary); }
+.ofx-training-catalog .ofx-training-catalog__check { color: var(--ofx-success); }
+.ofx-training-catalog .ofx-training-catalog__title { margin-top: 0.75rem; font-weight: 600; }
+.ofx-training-catalog .ofx-training-catalog__desc { flex: 1; margin-top: 0.25rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); }
+.ofx-training-catalog .ofx-training-catalog__badges { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.75rem; }
+.ofx-training-catalog .ofx-training-catalog__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--ofx-border); font-size: 0.875rem; }
+.ofx-training-catalog .ofx-training-catalog__foot span { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--ofx-muted-foreground); }
+.ofx-training-catalog .ofx-training-catalog__foot a { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 500; color: var(--ofx-primary); }
+.ofx-training-catalog .ofx-training-catalog__foot a:hover { text-decoration: underline; }
+.ofx-training-catalog .ofx-training-catalog__toggle { display: flex; align-items: center; justify-content: space-between; margin-top: 0.75rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: var(--ofx-muted); font-size: 0.875rem; cursor: pointer; }

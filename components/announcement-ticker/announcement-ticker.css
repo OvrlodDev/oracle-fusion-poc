@@ -1,0 +1,9 @@
+/* Web part: announcement-ticker */
+.ofx-announcement-ticker .ofx-announcement-ticker__bar { display: flex; align-items: center; overflow: hidden; background: var(--ofx-warning-soft); font-size: 0.875rem; }
+.ofx-announcement-ticker .ofx-announcement-ticker__label { position: relative; z-index: 1; display: flex; flex-shrink: 0; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--ofx-warning); color: var(--ofx-on-primary); font-weight: 600; }
+.ofx-announcement-ticker .ofx-announcement-ticker__track { position: relative; flex: 1; overflow: hidden; }
+.ofx-announcement-ticker .ofx-announcement-ticker__items { display: flex; gap: 3rem; padding: 0.5rem 0; white-space: nowrap; animation: ofx-ticker 28s linear infinite; }
+.ofx-announcement-ticker .ofx-announcement-ticker__items:hover, .ofx-announcement-ticker .ofx-announcement-ticker__items:focus-within { animation-play-state: paused; }
+.ofx-announcement-ticker .ofx-announcement-ticker__items a { font-weight: 500; color: var(--ofx-foreground); }
+.ofx-announcement-ticker .ofx-announcement-ticker__items a:hover { text-decoration: underline; }
+@keyframes ofx-ticker { from { transform: translateX(100%); } to { transform: translateX(-100%); } }

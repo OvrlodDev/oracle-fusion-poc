@@ -1,0 +1,7 @@
+/* Web part: media-tabs */
+.ofx-media-tabs .ofx-media-tabs__list { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 1.5rem; padding: 0.25rem; border-radius: 0.5rem; background: var(--ofx-muted); }
+.ofx-media-tabs .ofx-media-tabs__tab { padding: 0.375rem 0.75rem; border-radius: var(--ofx-radius-sm); font-size: 0.875rem; font-weight: 500; color: var(--ofx-muted-foreground); }
+.ofx-media-tabs .ofx-media-tabs__tab.is-active { background: var(--ofx-card); color: var(--ofx-foreground); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+.ofx-media-tabs .ofx-media-tabs__videos { gap: 1.5rem; }
+.ofx-media-tabs .ofx-media-tabs__title { margin-top: 0.75rem; font-weight: 600; }
+.ofx-media-tabs .ofx-media-tabs__speaker { font-size: 0.875rem; color: var(--ofx-muted-foreground); }

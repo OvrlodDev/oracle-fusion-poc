@@ -1,0 +1,19 @@
+/* Web part: contest-detail */
+.ofx-contest-detail .ofx-contest-detail__panel { overflow: hidden; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius-lg); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-contest-detail .ofx-contest-detail__facts { display: grid; gap: 0.75rem; padding: 1.5rem; background: var(--ofx-brand-gradient); color: var(--ofx-on-primary); }
+.ofx-contest-detail .ofx-contest-detail__fact { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.625rem; background: rgba(255, 255, 255, 0.1); }
+.ofx-contest-detail .ofx-contest-detail__fact-icon { flex-shrink: 0; width: 1.5rem; height: 1.5rem; color: var(--ofx-teal-soft); }
+.ofx-contest-detail .ofx-contest-detail__fact-icon--warn { color: #ffd88a; }
+.ofx-contest-detail .ofx-contest-detail__fact-label { font-size: 0.75rem; opacity: 0.85; }
+.ofx-contest-detail .ofx-contest-detail__fact-value { font-weight: 700; }
+.ofx-contest-detail .ofx-contest-detail__countdown { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.ofx-contest-detail .ofx-contest-detail__body { padding: 1.75rem; }
+.ofx-contest-detail .ofx-contest-detail__details { line-height: 1.65; color: rgba(16, 30, 26, 0.85); }
+.ofx-contest-detail .ofx-contest-detail__heading { margin-top: 1.5rem; font-size: 1.125rem; font-weight: 600; }
+.ofx-contest-detail .ofx-contest-detail__rules { display: grid; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.875rem; }
+.ofx-contest-detail .ofx-contest-detail__rules li { display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: var(--ofx-muted); }
+.ofx-contest-detail .ofx-contest-detail__rules .ofx-icon { flex-shrink: 0; margin-top: 0.125rem; color: var(--ofx-success); }
+.ofx-contest-detail .ofx-contest-detail__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.ofx-contest-detail .ofx-contest-detail__status { min-height: 1.25rem; margin-top: 0.75rem; font-size: 0.875rem; font-weight: 500; color: var(--ofx-teal); }
+[dir="rtl"] .ofx-contest-detail .ofx-contest-detail__back-icon { transform: rotate(180deg); }
+@container (min-width: 640px) { .ofx-contest-detail .ofx-contest-detail__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

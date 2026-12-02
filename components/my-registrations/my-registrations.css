@@ -1,0 +1,8 @@
+/* Web part: my-registrations */
+.ofx-my-registrations .ofx-my-registrations__panel { height: 100%; }
+.ofx-my-registrations .ofx-my-registrations__title { font-size: 1.125rem; font-weight: 600; }
+.ofx-my-registrations .ofx-my-registrations__list { margin-top: 0.75rem; }
+.ofx-my-registrations .ofx-my-registrations__list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.625rem 0; font-size: 0.875rem; }
+.ofx-my-registrations .ofx-my-registrations__list li + li { border-top: 1px solid var(--ofx-border); }
+.ofx-my-registrations .ofx-my-registrations__list li span:first-child { font-weight: 500; }
+.ofx-my-registrations .ofx-my-registrations__empty { margin-top: 0.75rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); }

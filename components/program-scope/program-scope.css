@@ -1,0 +1,9 @@
+/* Web part: program-scope */
+.ofx-program-scope .ofx-program-scope__grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.ofx-program-scope .ofx-program-scope__card { padding: 1.25rem; border-top: 4px solid var(--ofx-teal); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-program-scope .ofx-program-scope__module { font-size: 1.125rem; font-weight: 700; color: var(--ofx-primary); }
+.ofx-program-scope .ofx-program-scope__desc { margin-top: 0.5rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); }
+.ofx-program-scope .ofx-program-scope__processes { display: grid; gap: 0.25rem; margin-top: 0.75rem; font-size: 0.75rem; font-weight: 500; }
+.ofx-program-scope .ofx-program-scope__processes li { padding: 0.25rem 0.5rem; border-radius: 0.25rem; background: var(--ofx-muted); }
+@container (min-width: 600px) { .ofx-program-scope .ofx-program-scope__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 960px) { .ofx-program-scope .ofx-program-scope__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

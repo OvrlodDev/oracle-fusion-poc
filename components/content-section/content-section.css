@@ -1,0 +1,26 @@
+/* Web part: content-section */
+.ofx-content-section .ofx-content-section__panel { padding: 2rem 2.25rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); border-top: 4px solid var(--ofx-primary); }
+.ofx-content-section .ofx-content-section__panel.is-soft { background: var(--ofx-teal-soft); }
+.ofx-content-section .ofx-content-section__eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ofx-primary); }
+.ofx-content-section .ofx-content-section__title { margin-top: 0.25rem; font-size: 1.625rem; font-weight: 700; line-height: 1.25; color: var(--ofx-primary); }
+.ofx-content-section .ofx-content-section__subtitle { margin-top: 0.25rem; font-size: 1.125rem; font-weight: 600; color: var(--ofx-foreground); }
+.ofx-content-section .ofx-content-section__text { margin-top: 0.875rem; line-height: 1.7; color: rgba(16, 30, 26, 0.85); max-width: 62rem; }
+.ofx-content-section .ofx-content-section__list-title { margin-top: 1.5rem; font-size: 1.0625rem; font-weight: 700; }
+.ofx-content-section .ofx-content-section__list { display: grid; gap: 0.625rem; margin-top: 0.875rem; }
+.ofx-content-section .ofx-content-section__list li { display: flex; align-items: flex-start; gap: 0.625rem; padding: 0.625rem 0.875rem; border-radius: 0.5rem; background: var(--ofx-teal-soft); font-size: 0.9375rem; }
+.ofx-content-section .ofx-content-section__panel.is-soft .ofx-content-section__list li { background: var(--ofx-card); }
+.ofx-content-section .ofx-content-section__list .ofx-icon { flex: none; margin-top: 0.15rem; color: var(--ofx-success); }
+.ofx-content-section .ofx-content-section__cards { display: grid; gap: 1rem; margin-top: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.ofx-content-section .ofx-content-section__card { padding: 1.25rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); }
+.ofx-content-section .ofx-content-section__card-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 0.625rem; background: var(--ofx-brand-gradient); color: #fff; }
+.ofx-content-section .ofx-content-section__card-title { margin-top: 0.75rem; font-size: 1.0625rem; font-weight: 700; color: var(--ofx-primary); }
+.ofx-content-section .ofx-content-section__card-text { margin-top: 0.375rem; font-size: 0.9rem; line-height: 1.6; color: rgba(16, 30, 26, 0.8); }
+.ofx-content-section .ofx-content-section__closing { margin-top: 1.5rem; font-size: 1.0625rem; font-weight: 700; color: var(--ofx-primary); }
+.ofx-content-section .ofx-content-section__callout { display: flex; gap: 0.875rem; align-items: flex-start; margin-top: 1.5rem; padding: 1.125rem 1.25rem; border-radius: var(--ofx-radius); background: var(--ofx-brand-gradient); color: #fff; }
+.ofx-content-section .ofx-content-section__callout .ofx-icon { flex: none; margin-top: 0.15rem; }
+.ofx-content-section .ofx-content-section__callout-title { font-size: 1.0625rem; font-weight: 700; }
+.ofx-content-section .ofx-content-section__callout p { margin-top: 0.25rem; line-height: 1.6; }
+@container (min-width: 600px) { .ofx-content-section .ofx-content-section__list:not(.is-single) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* banner-image: the supplied banner already carries the title + logo, so it is shown uncropped, without overlays */
+.ofx-banner-image .ofx-banner-image__img { display: block; width: 100%; height: auto; }

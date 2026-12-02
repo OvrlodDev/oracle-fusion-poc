@@ -1,0 +1,11 @@
+/* Web part: learning-paths */
+.ofx-learning-paths .ofx-learning-paths__card { padding: 1.25rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-learning-paths .ofx-learning-paths__title { font-weight: 600; color: var(--ofx-primary); }
+.ofx-learning-paths .ofx-learning-paths__desc { font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+.ofx-learning-paths .ofx-learning-paths__steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin-top: 1rem; font-size: 0.875rem; }
+.ofx-learning-paths .ofx-learning-paths__steps li { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.ofx-learning-paths .ofx-learning-paths__steps li > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ofx-learning-paths .ofx-learning-paths__num { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--ofx-muted); color: var(--ofx-muted-foreground); font-size: 0.625rem; font-weight: 700; }
+.ofx-learning-paths .ofx-learning-paths__num.is-done { background: var(--ofx-success); color: var(--ofx-on-primary); }
+.ofx-learning-paths .ofx-learning-paths__progress { margin-top: 1rem; }
+.ofx-learning-paths .ofx-learning-paths__progress p { margin-bottom: 0.25rem; font-size: 0.75rem; color: var(--ofx-muted-foreground); }

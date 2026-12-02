@@ -1,0 +1,60 @@
+{
+  "_readme": "Catalogue of every web part. tools/build.js turns this into components/<name>/<name>.html snippets. 'props' is the sample written into data-ofx-props.",
+  "webparts": [
+    { "name": "login-gate", "title": "Login Gate (demo only)", "lists": "—", "props": {} },
+    { "name": "site-header", "title": "Site Header", "lists": "Navigation; search over News, FAQs, Resources", "props": { "primaryCount": 6, "showRoleSwitcher": true } },
+    { "name": "site-footer", "title": "Site Footer", "lists": "Navigation", "props": {} },
+    { "name": "page-banner", "title": "Page Banner", "lists": "— (dynamic mode reads News/Stories/Events/Surveys/Games)", "props": { "title": "News & Announcements", "description": "The latest program updates.", "crumbs": [{ "label": "News" }] } },
+
+    { "name": "announcement-ticker", "title": "Announcement Ticker", "lists": "News (IsUrgent = true)", "props": { "label": "Urgent" } },
+    { "name": "hero-banner", "title": "Hero Banner", "lists": "HeroSlides", "props": { "autoPlayMs": 7000, "height": 460 } },
+    { "name": "key-stats", "title": "Key Stats", "lists": "ProgramInfo, KeyStats", "props": { "title": "Program at a glance", "maxItems": 4, "showViewAll": true } },
+    { "name": "quick-links", "title": "Quick Links", "lists": "Navigation", "props": { "title": "Quick links", "maxItems": 12, "showViewAll": false } },
+    { "name": "latest-news", "title": "Latest News", "lists": "News", "props": { "title": "Latest news", "maxItems": 3, "showViewAll": true } },
+    { "name": "upcoming-events", "title": "Upcoming Events", "lists": "Events", "props": { "title": "Upcoming events", "maxItems": 3, "showViewAll": true } },
+    { "name": "engagement-snapshot", "title": "Engagement Snapshot", "lists": "Activities", "props": { "title": "Employee engagement", "maxItems": 4, "showViewAll": true } },
+    { "name": "story-cards", "title": "Story Cards", "lists": "Stories", "props": { "title": "Featured highlights", "maxItems": 3, "showViewAll": true, "onlyFeatured": true } },
+    { "name": "leadership-message", "title": "Leadership Message", "lists": "LeadershipMessages", "props": { "title": "A message from our Group CFO", "showViewAll": true } },
+
+    { "name": "program-overview", "title": "Program Overview", "lists": "AboutContent", "props": { "title": "Program overview" } },
+    { "name": "transformation-objectives", "title": "Transformation Objectives", "lists": "AboutContent", "props": { "title": "Transformation objectives" } },
+    { "name": "program-scope", "title": "Program Scope", "lists": "AboutContent", "props": { "title": "Program scope" } },
+    { "name": "partners-strip", "title": "Partners Strip", "lists": "AboutContent", "props": { "title": "Our partners" } },
+    { "name": "governance-structure", "title": "Governance Structure", "lists": "AboutContent", "props": { "title": "Governance structure" } },
+
+    { "name": "visual-timeline", "title": "Visual Timeline", "lists": "Milestones", "props": { "showFilters": true } },
+    { "name": "news-feed", "title": "News Feed", "lists": "News", "props": { "pageSize": 6, "showFilters": true } },
+    { "name": "article-detail", "title": "Article Detail (?id=)", "lists": "News or Stories", "props": { "source": "news", "relatedCount": 3 } },
+    { "name": "learning-paths", "title": "Learning Paths", "lists": "LearningPaths, TrainingCourses, TrainingCompletions", "props": { "title": "Learning paths by role" } },
+    { "name": "training-catalog", "title": "Training Catalog", "lists": "TrainingCourses, TrainingCompletions", "props": { "title": "Training catalog" } },
+    { "name": "faq-accordion", "title": "FAQ Accordion", "lists": "FAQs, FaqFeedback", "props": { "showSearch": true } },
+
+    { "name": "champions-intro", "title": "Champions Intro", "lists": "— (static props)", "props": { "title": "What is a Change Champion?" } },
+    { "name": "champion-interest-form", "title": "Champion Interest Form", "lists": "ChampionApplications", "props": { "title": "Become a Champion" } },
+    { "name": "champions-directory", "title": "Champions Directory", "lists": "ChangeChampions", "props": { "title": "Champions directory" } },
+
+    { "name": "campaign-banner", "title": "Campaign Banner", "lists": "Events (Type = Campaign)", "props": {} },
+    { "name": "events-view", "title": "Events View (list / calendar)", "lists": "Events", "props": { "defaultView": "list" } },
+    { "name": "event-detail", "title": "Event Detail (?id=)", "lists": "Events", "props": {} },
+
+    { "name": "media-tabs", "title": "Media Tabs", "lists": "Videos, Stories", "props": { "defaultTab": "videos" } },
+    { "name": "video-gallery", "title": "Video Gallery", "lists": "Videos", "props": { "title": "Leadership videos", "maxItems": 6 } },
+
+    { "name": "support-channels", "title": "Support Channels", "lists": "SupportChannels", "props": { "title": "Support channels" } },
+    { "name": "resource-library", "title": "Resource Library", "lists": "Resources", "props": { "title": "Resource library" } },
+    { "name": "escalation-matrix", "title": "Escalation Matrix", "lists": "EscalationMatrix", "props": { "title": "Escalation matrix" } },
+
+    { "name": "activity-list", "title": "Activity List", "lists": "Activities, ActivityRegistrations", "props": { "title": "Activities" } },
+    { "name": "my-registrations", "title": "My Registrations", "lists": "Activities, ActivityRegistrations", "props": { "title": "My registrations" } },
+    { "name": "cta-card", "title": "Call-to-Action Card", "lists": "— (static props)", "props": { "title": "Have your say", "text": "Take our open surveys and help shape the program.", "linkLabel": "Go to surveys", "page": "surveys", "icon": "clipboard-list" } },
+    { "name": "survey-list", "title": "Survey List", "lists": "Surveys, SurveyResponses", "props": {} },
+    { "name": "survey-detail", "title": "Survey Detail (?id=)", "lists": "Surveys, SurveyResponses", "props": { "showResults": true } },
+
+    { "name": "games-hub", "title": "Games Hub", "lists": "Games, GameScores", "props": { "title": "Games" } },
+    { "name": "game-spotlight", "title": "Game Spotlight (home quiz + leaderboard)", "lists": "QuizQuestions, GameScores", "props": { "title": "Play & learn", "questionCount": 5, "seconds": 45, "leaderboardSize": 5, "viewAllLabel": "All games" } },
+    { "name": "leaderboard","title": "Leaderboard", "lists": "GameScores", "props": { "title": "Leaderboard", "maxItems": 10 } },
+    { "name": "contests", "title": "Contests", "lists": "Contests, ContestEntries", "props": { "title": "Active contests" } },
+    { "name": "contest-detail", "title": "Contest Detail (?id=)", "lists": "Contests, ContestEntries", "props": { "backLabel": "Back to Games & Contests" } },
+    { "name": "game-player", "title": "Game Player (?gameId=)", "lists": "Games, QuizQuestions, TriviaStatements, GameScores", "props": {} }
+  ]
+}

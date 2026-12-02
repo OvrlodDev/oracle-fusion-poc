@@ -1,0 +1,5 @@
+/* Web part: transformation-objectives */
+.ofx-transformation-objectives .ofx-transformation-objectives__card { padding: 1.5rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-transformation-objectives .ofx-transformation-objectives__icon { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; background: var(--ofx-teal-soft); color: var(--ofx-primary); }
+.ofx-transformation-objectives .ofx-transformation-objectives__title { margin-top: 1rem; font-weight: 600; }
+.ofx-transformation-objectives .ofx-transformation-objectives__desc { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); }

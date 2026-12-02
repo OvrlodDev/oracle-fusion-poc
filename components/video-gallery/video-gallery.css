@@ -1,0 +1,4 @@
+/* Web part: video-gallery — thumbnail + player styles live in ofx-core.css */
+.ofx-video-gallery .ofx-video-gallery__grid { gap: 1.5rem; }
+.ofx-video-gallery .ofx-video-gallery__title { margin-top: 0.75rem; font-weight: 600; }
+.ofx-video-gallery .ofx-video-gallery__speaker { font-size: 0.875rem; color: var(--ofx-muted-foreground); }

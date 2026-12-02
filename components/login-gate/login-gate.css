@@ -1,0 +1,13 @@
+/* Web part: login-gate — full-screen demo sign-in */
+.ofx-wp.ofx-login-gate { container-type: normal; } /* must not contain its fixed overlay */
+.ofx-login-gate__screen {
+  position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 1rem;
+  background: linear-gradient(135deg, rgba(1, 86, 59, 0.15), var(--ofx-background) 50%, rgba(11, 158, 145, 0.15)), var(--ofx-background);
+}
+.ofx-login-gate .ofx-login-gate__form { width: 100%; max-width: 24rem; padding: 2rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius-lg); background: var(--ofx-card); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+.ofx-login-gate .ofx-login-gate__head { margin-bottom: 1.25rem; text-align: center; }
+.ofx-login-gate .ofx-login-gate__brand { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ofx-primary); }
+.ofx-login-gate .ofx-login-gate__title { margin-top: 0.25rem; font-size: 1.25rem; font-weight: 700; }
+.ofx-login-gate .ofx-login-gate__head .ofx-muted { margin-top: 0.25rem; font-size: 0.875rem; }
+.ofx-login-gate .ofx-login-gate__error { margin-top: 1rem; font-size: 0.875rem; font-weight: 500; color: var(--ofx-destructive); }
+.ofx-login-gate .ofx-btn { margin-top: 1.25rem; }

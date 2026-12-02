@@ -1,0 +1,10 @@
+/* Web part: champions-intro */
+.ofx-champions-intro .ofx-champions-intro__panel { height: 100%; padding: 1.25rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-teal-soft); box-shadow: var(--ofx-shadow-card); }
+.ofx-champions-intro .ofx-champions-intro__title { font-size: 1.25rem; font-weight: 600; }
+.ofx-champions-intro .ofx-champions-intro__text { margin-top: 0.75rem; color: rgba(16, 30, 26, 0.8); }
+.ofx-champions-intro .ofx-champions-intro__list { display: grid; gap: 0.5rem; margin-top: 1rem; font-size: 0.875rem; }
+.ofx-champions-intro .ofx-champions-intro__list li { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: var(--ofx-card); }
+.ofx-champions-intro .ofx-champions-intro__list .ofx-icon { color: var(--ofx-success); }
+.ofx-champions-intro .ofx-champions-intro__cta { gap: 0.5rem; margin-top: 1.25rem; }
+[dir="rtl"] .ofx-champions-intro .ofx-champions-intro__cta-icon { transform: rotate(180deg); }
+@container (min-width: 560px) { .ofx-champions-intro .ofx-champions-intro__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,0 +1,8 @@
+/* Web part: governance-structure */
+.ofx-governance-structure .ofx-governance-structure__levels { display: grid; gap: 1rem; }
+.ofx-governance-structure .ofx-governance-structure__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.ofx-governance-structure .ofx-governance-structure__body { min-width: min(16rem, 100%); padding: 1.25rem; text-align: center; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-governance-structure .ofx-governance-structure__body.is-top { background: var(--ofx-primary); color: var(--ofx-on-primary); border-color: var(--ofx-primary); }
+.ofx-governance-structure .ofx-governance-structure__title { font-weight: 600; }
+.ofx-governance-structure .ofx-governance-structure__members { margin-top: 0.5rem; font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+.ofx-governance-structure .is-top .ofx-governance-structure__members { color: rgba(252, 252, 252, 0.8); }

@@ -1,0 +1,23 @@
+/* Web part: visual-timeline */
+.ofx-visual-timeline .ofx-visual-timeline__wrap > * + * { margin-top: 2rem; }
+.ofx-visual-timeline .ofx-visual-timeline__phases { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ofx-visual-timeline .ofx-visual-timeline__phase { padding: 1rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-visual-timeline .ofx-visual-timeline__phase-name { font-size: 0.875rem; font-weight: 600; }
+.ofx-visual-timeline .ofx-visual-timeline__phase-pct { margin-bottom: 0.5rem; font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+.ofx-visual-timeline .ofx-visual-timeline__filters { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.ofx-visual-timeline .ofx-visual-timeline__filters .ofx-select { width: 12rem; }
+.ofx-visual-timeline .ofx-visual-timeline__list { position: relative; margin-inline-start: 1rem; border-inline-start: 2px solid var(--ofx-border); }
+.ofx-visual-timeline .ofx-visual-timeline__item { position: relative; padding-inline-start: 2rem; }
+.ofx-visual-timeline .ofx-visual-timeline__item + .ofx-visual-timeline__item { margin-top: 1.5rem; }
+.ofx-visual-timeline .ofx-visual-timeline__dot { position: absolute; inset-inline-start: -15px; top: 1rem; display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; box-shadow: 0 0 0 4px var(--ofx-background); }
+.ofx-visual-timeline .ofx-visual-timeline__dot.is-completed { background: var(--ofx-success); color: var(--ofx-on-primary); }
+.ofx-visual-timeline .ofx-visual-timeline__dot.is-progress { background: var(--ofx-info); color: var(--ofx-on-primary); }
+.ofx-visual-timeline .ofx-visual-timeline__dot.is-upcoming { background: var(--ofx-muted); color: var(--ofx-muted-foreground); }
+.ofx-visual-timeline .ofx-visual-timeline__dot.is-delayed { background: var(--ofx-destructive); color: var(--ofx-on-primary); }
+.ofx-visual-timeline .ofx-visual-timeline__card { padding: 1.25rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-visual-timeline .ofx-visual-timeline__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.ofx-visual-timeline .ofx-visual-timeline__tag { padding: 0.125rem 0.5rem; border-radius: 0.25rem; background: var(--ofx-teal-soft); color: var(--ofx-primary); font-size: 0.75rem; font-weight: 600; }
+.ofx-visual-timeline .ofx-visual-timeline__dates { margin-inline-start: auto; font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+.ofx-visual-timeline .ofx-visual-timeline__title { margin-top: 0.5rem; font-weight: 600; }
+.ofx-visual-timeline .ofx-visual-timeline__desc { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); }
+@container (min-width: 768px) { .ofx-visual-timeline .ofx-visual-timeline__phases { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

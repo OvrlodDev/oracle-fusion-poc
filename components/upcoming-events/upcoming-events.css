@@ -1,0 +1,9 @@
+/* Web part: upcoming-events */
+.ofx-upcoming-events .ofx-upcoming-events__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.ofx-upcoming-events .ofx-upcoming-events__item { display: flex; gap: 1rem; padding: 1rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); transition: border-color 0.15s; }
+.ofx-upcoming-events .ofx-upcoming-events__item:hover { border-color: var(--ofx-teal); }
+.ofx-upcoming-events .ofx-upcoming-events__body { min-width: 0; }
+.ofx-upcoming-events .ofx-upcoming-events__body .ofx-badge { margin-bottom: 0.25rem; }
+.ofx-upcoming-events .ofx-upcoming-events__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.ofx-upcoming-events .ofx-upcoming-events__meta { display: flex; flex-wrap: wrap; gap: 0 0.75rem; margin-top: 0.25rem; font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+.ofx-upcoming-events .ofx-upcoming-events__meta span { display: inline-flex; align-items: center; gap: 0.25rem; }

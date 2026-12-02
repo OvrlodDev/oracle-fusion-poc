@@ -1,0 +1,11 @@
+{
+  "name": "snb-ofx-sharepoint-webparts",
+  "private": true,
+  "description": "SNB Oracle Fusion microsite as framework-free HTML/CSS/JS web parts for SharePoint Server SE classic pages.",
+  "type": "commonjs",
+  "scripts": {
+    "snippets": "node tools/build.js",
+    "sharepoint": "node tools/build.js --sharepoint",
+    "serve": "node tools/serve.js 5500"
+  }
+}

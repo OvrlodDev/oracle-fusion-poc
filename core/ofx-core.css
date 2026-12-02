@@ -1,0 +1,282 @@
+/*!
+ * OFX core styles — shared by every web part.
+ *
+ * Rules of the road
+ *  - Everything is scoped under .ofx-scope so SharePoint (corev15.css) and OFX never fight.
+ *  - Every web part root also gets .ofx-wp, which is a CSS container: web parts size themselves
+ *    to the zone they are dropped in (@container), not to the browser window.
+ *  - Tokens are --ofx-* custom properties; change the brand here once.
+ *
+ * Sections: 1 Tokens · 2 Scoped reset · 3 Primitives · 4 Shared cards · 5 Modal & toast · 6 Demo page layout
+ */
+
+/* =====================================================================
+ * 1. Tokens
+ * =================================================================== */
+:root {
+  --ofx-font: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ofx-radius: 0.75rem;
+  --ofx-radius-sm: 0.375rem;
+  --ofx-radius-lg: 1rem;
+
+  --ofx-background: #f4f8f6;
+  --ofx-foreground: #101e1a;
+  --ofx-card: #ffffff;
+  --ofx-primary: #01563b;
+  --ofx-primary-hover: #0d6448;
+  --ofx-primary-deep: #003826;
+  --ofx-on-primary: #fcfcfc;
+  --ofx-secondary: #e7f1ed;
+  --ofx-secondary-foreground: #003826;
+  --ofx-muted: #edf1ef;
+  --ofx-muted-foreground: #5b6663;
+  --ofx-accent: #d7f2ec;
+  --ofx-teal: #0b9e91;
+  --ofx-teal-soft: #cff4ee;
+  --ofx-success: #14874e;
+  --ofx-success-soft: #d5f9e0;
+  --ofx-warning: #bb7400;
+  --ofx-warning-soft: #fff0c5;
+  --ofx-info: #036eae;
+  --ofx-info-soft: #dff1ff;
+  --ofx-destructive: #d02c2a;
+  --ofx-destructive-soft: #ffe5e0;
+  --ofx-border: #dce3e0;
+  --ofx-input: #d5ddda;
+  --ofx-chart-3: #72c298;
+
+  --ofx-shadow-card: 0 1px 2px rgba(19, 38, 30, 0.06), 0 4px 16px rgba(19, 38, 30, 0.06);
+  --ofx-shadow-elevated: 0 10px 30px rgba(19, 38, 30, 0.14);
+  --ofx-brand-gradient: linear-gradient(120deg, var(--ofx-primary-deep), var(--ofx-primary) 55%, var(--ofx-teal));
+  --ofx-hero-gradient: linear-gradient(90deg, rgba(0, 50, 34, 0.88) 0%, rgba(1, 86, 59, 0.6) 50%, rgba(11, 158, 145, 0.15) 100%);
+}
+
+/* =====================================================================
+ * 2. Scoped reset — neutralises SharePoint's .ms-rtestate-field / corev15 rules
+ *    inside OFX only. "html" adds specificity without touching anything outside.
+ * =================================================================== */
+.ofx-scope {
+  font-family: var(--ofx-font);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ofx-foreground);
+  -webkit-font-smoothing: antialiased;
+  text-align: start;
+}
+.ofx-wp { display: block; container-type: inline-size; min-width: 0; }
+html .ofx-scope *, html .ofx-scope *::before, html .ofx-scope *::after { box-sizing: border-box; }
+html .ofx-scope :is(h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, figure, blockquote, fieldset, legend, table) {
+  margin: 0; padding: 0; border: 0; font: inherit; color: inherit; letter-spacing: inherit; line-height: inherit;
+}
+html .ofx-scope :is(ul, ol) { list-style: none; }
+html .ofx-scope a { color: inherit; text-decoration: none; }
+html .ofx-scope img, html .ofx-scope video, html .ofx-scope svg { display: block; max-width: 100%; }
+html .ofx-scope :is(button, input, select, textarea) {
+  font: inherit; color: inherit; margin: 0; min-width: 0; min-height: 0; letter-spacing: inherit;
+}
+html .ofx-scope button { background: transparent; border: 0; padding: 0; cursor: pointer; text-align: inherit; border-radius: 0; }
+html .ofx-scope table { border-collapse: collapse; width: 100%; }
+html .ofx-scope [hidden] { display: none !important; }
+.ofx-scope :focus-visible { outline: 2px solid var(--ofx-teal); outline-offset: 2px; }
+.ofx-scope .ofx-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.ofx-scope .ofx-muted { color: var(--ofx-muted-foreground); }
+.ofx-scope .ofx-icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+.ofx-scope .ofx-icon--xs { width: 0.75rem; height: 0.75rem; }
+.ofx-scope .ofx-icon--sm { width: 1rem; height: 1rem; }
+.ofx-scope .ofx-icon--lg { width: 1.75rem; height: 1.75rem; }
+.ofx-scope .ofx-icon--xl { width: 2rem; height: 2rem; }
+.ofx-no-scroll { overflow: hidden; }
+
+/* =====================================================================
+ * 3. Primitives
+ * =================================================================== */
+/* Buttons: .ofx-btn + one variant + optional size */
+.ofx-scope .ofx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  height: 2.25rem; padding: 0 1rem; border: 1px solid transparent; border-radius: var(--ofx-radius-sm);
+  font-size: 0.875rem; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s;
+  background: var(--ofx-primary); color: var(--ofx-on-primary); text-decoration: none;
+}
+.ofx-scope .ofx-btn .ofx-icon { width: 1rem; height: 1rem; pointer-events: none; }
+.ofx-scope .ofx-btn:disabled, .ofx-scope .ofx-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.ofx-scope .ofx-btn--primary { background: var(--ofx-primary); color: var(--ofx-on-primary); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.ofx-scope .ofx-btn--primary:not(:disabled):hover { background: var(--ofx-primary-hover); }
+.ofx-scope .ofx-btn--outline { background: var(--ofx-background); color: var(--ofx-foreground); border-color: var(--ofx-input); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+.ofx-scope .ofx-btn--outline:not(:disabled):hover { background: var(--ofx-accent); color: var(--ofx-secondary-foreground); }
+.ofx-scope .ofx-btn--secondary { background: var(--ofx-secondary); color: var(--ofx-secondary-foreground); }
+.ofx-scope .ofx-btn--ghost { background: transparent; color: var(--ofx-foreground); }
+.ofx-scope .ofx-btn--ghost:not(:disabled):hover { background: var(--ofx-accent); }
+.ofx-scope .ofx-btn--teal { background: var(--ofx-teal); color: var(--ofx-on-primary); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.ofx-scope .ofx-btn--teal:not(:disabled):hover { background: #0a8f83; }
+.ofx-scope .ofx-btn--destructive { background: var(--ofx-destructive); color: var(--ofx-on-primary); }
+.ofx-scope .ofx-btn--destructive:not(:disabled):hover { background: #bb2725; }
+.ofx-scope .ofx-btn--hero { background: var(--ofx-card); color: var(--ofx-primary); box-shadow: var(--ofx-shadow-elevated); }
+.ofx-scope .ofx-btn--hero:not(:disabled):hover { background: var(--ofx-teal-soft); }
+.ofx-scope .ofx-btn--hero-outline { background: transparent; color: var(--ofx-on-primary); border-color: rgba(252, 252, 252, 0.5); }
+.ofx-scope .ofx-btn--hero-outline:hover { background: rgba(252, 252, 252, 0.1); }
+.ofx-scope .ofx-btn--sm { height: 2rem; padding: 0 0.75rem; font-size: 0.75rem; }
+.ofx-scope .ofx-btn--lg { height: 2.5rem; padding: 0 2rem; }
+.ofx-scope .ofx-btn--icon { width: 2.25rem; padding: 0; }
+.ofx-scope .ofx-btn--block { display: flex; width: 100%; }
+
+/* Badges */
+.ofx-scope .ofx-badge {
+  display: inline-flex; align-items: center; padding: 0.125rem 0.625rem; border-radius: var(--ofx-radius-sm);
+  font-size: 0.75rem; font-weight: 600; line-height: 1.33; white-space: nowrap; border: 1px solid transparent;
+}
+.ofx-scope .ofx-badge--default { background: var(--ofx-primary); color: var(--ofx-on-primary); }
+.ofx-scope .ofx-badge--success { background: var(--ofx-success-soft); color: var(--ofx-success); }
+.ofx-scope .ofx-badge--warning { background: var(--ofx-warning-soft); color: var(--ofx-warning); }
+.ofx-scope .ofx-badge--info { background: var(--ofx-info-soft); color: var(--ofx-info); }
+.ofx-scope .ofx-badge--danger { background: var(--ofx-destructive-soft); color: var(--ofx-destructive); }
+.ofx-scope .ofx-badge--teal { background: var(--ofx-teal-soft); color: var(--ofx-primary); }
+.ofx-scope .ofx-badge--muted { background: var(--ofx-muted); color: var(--ofx-muted-foreground); }
+.ofx-scope .ofx-badge--outline { background: transparent; color: var(--ofx-foreground); border-color: var(--ofx-border); }
+
+/* Card / panel */
+.ofx-scope .ofx-card { background: var(--ofx-card); border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); box-shadow: var(--ofx-shadow-card); }
+.ofx-scope .ofx-panel { background: var(--ofx-card); border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); box-shadow: var(--ofx-shadow-card); padding: 1.25rem; }
+.ofx-scope .ofx-card--hover { transition: border-color 0.15s, box-shadow 0.15s, transform 0.2s; }
+.ofx-scope .ofx-card--hover:hover { border-color: var(--ofx-teal); }
+
+/* Form controls */
+.ofx-scope .ofx-input, .ofx-scope .ofx-select, .ofx-scope .ofx-textarea {
+  display: block; width: 100%; height: 2.25rem; padding: 0 0.75rem; border: 1px solid var(--ofx-input);
+  border-radius: var(--ofx-radius-sm); background: var(--ofx-card); color: var(--ofx-foreground);
+  font-size: 0.875rem; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); outline: none;
+}
+.ofx-scope .ofx-textarea { height: auto; min-height: 5rem; padding: 0.5rem 0.75rem; resize: vertical; }
+.ofx-scope .ofx-select { appearance: none; -webkit-appearance: none; padding-inline-end: 2rem; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6663' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.6rem center; background-size: 1rem; }
+.ofx-scope .ofx-input:focus, .ofx-scope .ofx-select:focus, .ofx-scope .ofx-textarea:focus { border-color: var(--ofx-teal); box-shadow: 0 0 0 1px var(--ofx-teal); }
+.ofx-scope .ofx-label { display: block; margin-bottom: 0.375rem; font-size: 0.875rem; font-weight: 500; }
+.ofx-scope .ofx-field + .ofx-field { margin-top: 1rem; }
+.ofx-scope .ofx-search { position: relative; }
+.ofx-scope .ofx-search__icon { position: absolute; inset-inline-start: 0.75rem; top: 50%; width: 1rem; height: 1rem; transform: translateY(-50%); color: var(--ofx-muted-foreground); pointer-events: none; }
+.ofx-scope .ofx-search__input { padding-inline-start: 2.25rem; }
+.ofx-scope .ofx-search__input::-webkit-search-cancel-button { cursor: pointer; }
+
+/* Switch (styled checkbox) */
+.ofx-scope .ofx-switch { appearance: none; -webkit-appearance: none; position: relative; width: 2.25rem; height: 1.25rem; border-radius: 999px; background: var(--ofx-input); cursor: pointer; transition: background-color 0.15s; flex-shrink: 0; }
+.ofx-scope .ofx-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform 0.15s; }
+.ofx-scope .ofx-switch:checked { background: var(--ofx-primary); }
+.ofx-scope .ofx-switch:checked::after { transform: translateX(1rem); }
+
+/* Section header */
+.ofx-scope .ofx-section-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.25rem; }
+.ofx-scope .ofx-section-header__title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ofx-foreground); }
+.ofx-scope .ofx-section-header__subtitle { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); }
+.ofx-scope .ofx-view-all { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.875rem; font-weight: 500; color: var(--ofx-primary); }
+.ofx-scope .ofx-view-all:hover { text-decoration: underline; }
+[dir="rtl"] .ofx-scope .ofx-view-all .ofx-icon { transform: rotate(180deg); }
+
+/* Empty, error, loading, restricted */
+.ofx-scope .ofx-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 1.5rem; text-align: center; background: var(--ofx-card); border: 1px dashed var(--ofx-border); border-radius: var(--ofx-radius); }
+.ofx-scope .ofx-empty__icon { display: flex; margin-bottom: 0.75rem; padding: 0.75rem; border-radius: 50%; background: var(--ofx-muted); color: var(--ofx-muted-foreground); }
+.ofx-scope .ofx-empty__icon .ofx-icon { width: 1.5rem; height: 1.5rem; }
+.ofx-scope .ofx-empty__title { font-weight: 500; }
+.ofx-scope .ofx-empty__message { margin-top: 0.25rem; max-width: 24rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); }
+.ofx-scope .ofx-empty--error { border-color: var(--ofx-destructive); background: var(--ofx-destructive-soft); }
+.ofx-scope .ofx-loading { display: grid; gap: 1.25rem; }
+.ofx-scope .ofx-skeleton { border-radius: var(--ofx-radius); background: linear-gradient(90deg, var(--ofx-muted) 25%, #f6f9f8 37%, var(--ofx-muted) 63%); background-size: 400% 100%; animation: ofx-shimmer 1.4s ease infinite; }
+@keyframes ofx-shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+.ofx-scope .ofx-restricted { max-width: 36rem; margin: 0 auto; padding: 5rem 1.5rem; text-align: center; }
+.ofx-scope .ofx-restricted__icon { display: flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; margin: 0 auto 1.25rem; border-radius: 50%; background: var(--ofx-warning-soft); color: var(--ofx-warning); }
+.ofx-scope .ofx-restricted__icon .ofx-icon { width: 1.75rem; height: 1.75rem; }
+.ofx-scope .ofx-restricted__title { font-size: 1.5rem; font-weight: 700; }
+.ofx-scope .ofx-restricted .ofx-btn { margin-top: 1.5rem; }
+
+/* Progress */
+.ofx-scope .ofx-progress { width: 100%; height: 0.5rem; overflow: hidden; border-radius: 999px; background: var(--ofx-muted); }
+.ofx-scope .ofx-progress__bar { height: 100%; border-radius: 999px; background: var(--ofx-teal); transition: width 0.3s; }
+
+/* Date badge */
+.ofx-scope .ofx-date-badge { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 3.5rem; padding: 0.375rem 0; border-radius: 0.5rem; background: var(--ofx-primary); color: var(--ofx-on-primary); }
+.ofx-scope .ofx-date-badge__month { font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.ofx-scope .ofx-date-badge__day { font-size: 1.25rem; font-weight: 700; line-height: 1; }
+
+/* Shared responsive grid used by several web parts: .ofx-grid + data-cols="2|3|4|6" */
+.ofx-scope .ofx-grid { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 600px) {
+  .ofx-scope .ofx-grid[data-cols="2"], .ofx-scope .ofx-grid[data-cols="3"], .ofx-scope .ofx-grid[data-cols="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ofx-scope .ofx-grid[data-cols="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (min-width: 720px) {
+  .ofx-scope .ofx-grid[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (min-width: 860px) {
+  .ofx-scope .ofx-grid[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ofx-scope .ofx-grid[data-cols="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* =====================================================================
+ * 4. Shared cards (news, story, video) — used by several web parts
+ * =================================================================== */
+.ofx-scope .ofx-media-card { position: relative; display: flex; flex-direction: column; overflow: hidden; transition: box-shadow 0.2s; }
+.ofx-scope .ofx-media-card:hover { box-shadow: var(--ofx-shadow-elevated); }
+.ofx-scope .ofx-media-card__img { overflow: hidden; background: var(--ofx-muted); aspect-ratio: 16 / 9; }
+.ofx-scope .ofx-media-card__img--4x3 { aspect-ratio: 4 / 3; }
+.ofx-scope .ofx-media-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.ofx-scope .ofx-media-card:hover .ofx-media-card__img img { transform: scale(1.05); }
+.ofx-scope .ofx-media-card__body { display: flex; flex: 1; flex-direction: column; padding: 1.25rem; }
+.ofx-scope .ofx-media-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+.ofx-scope .ofx-media-card__title { margin-top: 0.75rem; font-weight: 600; line-height: 1.35; }
+.ofx-scope .ofx-media-card__title a:hover { color: var(--ofx-primary); }
+.ofx-scope .ofx-media-card__summary { margin-top: 0.5rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ofx-scope .ofx-stretched-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+
+.ofx-scope .ofx-video-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--ofx-radius); background: var(--ofx-muted); }
+.ofx-scope .ofx-video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.ofx-scope .ofx-video-thumb:hover img { transform: scale(1.05); }
+.ofx-scope .ofx-video-thumb__overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 56, 38, 0.3); transition: background-color 0.2s; }
+.ofx-scope .ofx-video-thumb:hover .ofx-video-thumb__overlay { background: rgba(0, 56, 38, 0.45); }
+.ofx-scope .ofx-video-thumb__play { display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--ofx-card); color: var(--ofx-primary); box-shadow: var(--ofx-shadow-elevated); }
+.ofx-scope .ofx-video-thumb__play .ofx-icon { width: 1.5rem; height: 1.5rem; margin-inline-start: 0.25rem; fill: currentColor; }
+.ofx-scope .ofx-video-thumb__duration { position: absolute; bottom: 0.5rem; inset-inline-end: 0.5rem; padding: 0.125rem 0.375rem; border-radius: 0.25rem; background: rgba(0, 56, 38, 0.8); color: var(--ofx-on-primary); font-size: 0.75rem; }
+
+/* =====================================================================
+ * 5. Modal & toast (appended to <body>, so they carry .ofx-scope themselves)
+ * =================================================================== */
+.ofx-modal { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 1rem; font-family: var(--ofx-font); color: var(--ofx-foreground); line-height: 1.5; }
+.ofx-modal, .ofx-modal *, .ofx-modal *::before, .ofx-modal *::after { box-sizing: border-box; }
+.ofx-modal__backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); animation: ofx-fade 0.15s ease-out; }
+.ofx-modal__dialog { position: relative; width: 100%; max-width: 32rem; max-height: calc(100vh - 2rem); overflow: auto; border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-elevated); animation: ofx-pop 0.18s ease-out; }
+.ofx-modal__dialog--sm { max-width: 28rem; }
+.ofx-modal__dialog--video { max-width: 56rem; }
+.ofx-modal__body { padding: 1.5rem; }
+.ofx-modal__title { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: 600; }
+.ofx-modal__footer { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem; }
+.ofx-modal__close { position: absolute; top: 0.75rem; inset-inline-end: 0.75rem; z-index: 2; display: flex; padding: 0.25rem; border: 0; border-radius: 0.25rem; background: rgba(255, 255, 255, 0.85); color: var(--ofx-foreground); cursor: pointer; }
+.ofx-modal__close .ofx-icon { width: 1rem; height: 1rem; }
+.ofx-modal .ofx-video-player { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ofx-foreground); }
+.ofx-modal p { margin: 0; }
+@keyframes ofx-fade { from { opacity: 0; } }
+@keyframes ofx-pop { from { opacity: 0; transform: scale(0.96); } }
+
+.ofx-toasts { position: fixed; top: 1rem; right: 1rem; z-index: 10001; display: flex; flex-direction: column; gap: 0.5rem; width: min(22rem, calc(100vw - 2rem)); font-family: var(--ofx-font); }
+.ofx-toast { display: flex; align-items: center; gap: 0.625rem; padding: 0.875rem 1rem; border: 1px solid; border-radius: var(--ofx-radius-sm); box-shadow: var(--ofx-shadow-elevated); font-size: 0.875rem; font-weight: 500; animation: ofx-slide 0.2s ease-out; transition: opacity 0.4s, transform 0.4s; }
+.ofx-toast .ofx-icon { width: 1.125rem; height: 1.125rem; flex-shrink: 0; }
+.ofx-toast--success { background: var(--ofx-success-soft); border-color: #a9e9bf; color: var(--ofx-success); }
+.ofx-toast--info { background: var(--ofx-info-soft); border-color: #b4dcfb; color: var(--ofx-info); }
+.ofx-toast.is-leaving { opacity: 0; transform: translateX(1rem); }
+@keyframes ofx-slide { from { opacity: 0; transform: translateY(-0.5rem); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ofx-scope *, .ofx-modal *, .ofx-toast { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* =====================================================================
+ * 6. Demo page layout (only used by the local .html pages — in SharePoint
+ *    the page layout / web part zones do this job)
+ * =================================================================== */
+body.ofx-demo { margin: 0; background: var(--ofx-background); color: var(--ofx-foreground); font-family: var(--ofx-font); }
+.ofx-demo-container { max-width: 80rem; margin: 0 auto; padding: 2.5rem 1.5rem; }
+.ofx-demo-container--narrow { max-width: 56rem; }
+.ofx-demo-stack > * + * { margin-top: 3rem; }
+.ofx-demo-cols { display: grid; gap: 2.5rem; }
+@media (min-width: 1024px) {
+  .ofx-demo-cols { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .ofx-demo-cols--sidebar { grid-template-columns: minmax(0, 1fr) 22rem; }
+}

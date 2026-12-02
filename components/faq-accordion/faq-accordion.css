@@ -1,0 +1,13 @@
+/* Web part: faq-accordion */
+.ofx-faq-accordion .ofx-faq-accordion__wrap > * + * { margin-top: 2rem; }
+.ofx-faq-accordion .ofx-faq-accordion__search { max-width: 28rem; }
+.ofx-faq-accordion .ofx-faq-accordion__cat { margin-bottom: 0.75rem; font-size: 1.125rem; font-weight: 600; color: var(--ofx-primary); }
+.ofx-faq-accordion .ofx-faq-accordion__panel { padding: 0 1.25rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-faq-accordion .ofx-faq-accordion__item + .ofx-faq-accordion__item { border-top: 1px solid var(--ofx-border); }
+.ofx-faq-accordion .ofx-faq-accordion__trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; font-size: 0.875rem; font-weight: 500; text-align: start; }
+.ofx-faq-accordion .ofx-faq-accordion__trigger:hover span { text-decoration: underline; }
+.ofx-faq-accordion .ofx-faq-accordion__chev { width: 1rem; height: 1rem; color: var(--ofx-muted-foreground); transition: transform 0.2s; }
+.ofx-faq-accordion .ofx-faq-accordion__trigger[aria-expanded="true"] .ofx-faq-accordion__chev { transform: rotate(180deg); }
+.ofx-faq-accordion .ofx-faq-accordion__answer { padding-bottom: 1rem; font-size: 0.875rem; }
+.ofx-faq-accordion .ofx-faq-accordion__feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1rem; font-size: 0.75rem; }
+.ofx-faq-accordion .ofx-faq-accordion__thanks { color: var(--ofx-success); }

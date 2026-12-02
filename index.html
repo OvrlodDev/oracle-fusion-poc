@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home – SNB Oracle Fusion Transformation</title>
+  <meta name="description" content="Central information hub for SNB's Oracle Fusion Transformation Program.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <!-- Demo page: in SharePoint each data-ofx-component block below is its own web part. -->
+  <link rel="stylesheet" href="core/ofx-core.css">
+  <link rel="stylesheet" href="components/login-gate/login-gate.css">
+  <link rel="stylesheet" href="components/site-header/site-header.css">
+  <link rel="stylesheet" href="components/site-footer/site-footer.css">
+  <link rel="stylesheet" href="components/announcement-ticker/announcement-ticker.css">
+  <link rel="stylesheet" href="components/hero-banner/hero-banner.css">
+  <link rel="stylesheet" href="components/key-stats/key-stats.css">
+  <link rel="stylesheet" href="components/quick-links/quick-links.css">
+  <link rel="stylesheet" href="components/latest-news/latest-news.css">
+  <link rel="stylesheet" href="components/upcoming-events/upcoming-events.css">
+  <link rel="stylesheet" href="components/engagement-snapshot/engagement-snapshot.css">
+  <link rel="stylesheet" href="components/story-cards/story-cards.css">
+  <link rel="stylesheet" href="components/leadership-message/leadership-message.css">
+</head>
+<body class="ofx-demo">
+  <div data-ofx-component="login-gate"></div>
+  <div data-ofx-component="site-header"></div>
+  <main>
+    <div data-ofx-component="announcement-ticker"></div>
+    <div data-ofx-component="hero-banner"></div>
+    <div class="ofx-demo-container ofx-demo-stack">
+      <div data-ofx-component="key-stats" data-ofx-props='{"title":"Program at a glance","maxItems":4,"showViewAll":true}'></div>
+      <div data-ofx-component="quick-links" data-ofx-props='{"title":"Quick links","maxItems":12}'></div>
+      <div class="ofx-demo-cols">
+        <div data-ofx-component="latest-news" data-ofx-props='{"title":"Latest news","maxItems":3}'></div>
+        <div data-ofx-component="upcoming-events" data-ofx-props='{"title":"Upcoming events","maxItems":3}'></div>
+      </div>
+      <div data-ofx-component="engagement-snapshot" data-ofx-props='{"title":"Employee engagement","maxItems":4}'></div>
+      <div data-ofx-component="story-cards" data-ofx-props='{"title":"Featured highlights","maxItems":3,"showViewAll":true,"onlyFeatured":true}'></div>
+      <div data-ofx-component="leadership-message" data-ofx-props='{"title":"A message from our Group CFO"}'></div>
+    </div>
+  </main>
+  <div data-ofx-component="site-footer" style="margin-top:4rem"></div>
+
+  <script src="core/ofx-config.js"></script>
+  <script src="core/ofx-icons.js"></script>
+  <script src="core/ofx-core.js"></script>
+  <script src="core/ofx-data.js"></script>
+  <script src="core/ofx-services.js"></script>
+  <script src="components/login-gate/login-gate.js"></script>
+  <script src="components/site-header/site-header.js"></script>
+  <script src="components/site-footer/site-footer.js"></script>
+  <script src="components/announcement-ticker/announcement-ticker.js"></script>
+  <script src="components/hero-banner/hero-banner.js"></script>
+  <script src="components/key-stats/key-stats.js"></script>
+  <script src="components/quick-links/quick-links.js"></script>
+  <script src="components/latest-news/latest-news.js"></script>
+  <script src="components/upcoming-events/upcoming-events.js"></script>
+  <script src="components/engagement-snapshot/engagement-snapshot.js"></script>
+  <script src="components/story-cards/story-cards.js"></script>
+  <script src="components/leadership-message/leadership-message.js"></script>
+</body>
+</html>

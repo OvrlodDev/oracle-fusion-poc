@@ -1,0 +1,32 @@
+/* Web part: events-view */
+.ofx-events-view .ofx-events-view__wrap > * + * { margin-top: 1.5rem; }
+.ofx-events-view .ofx-events-view__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.ofx-events-view .ofx-events-view__types { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ofx-events-view .ofx-events-view__modes { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--ofx-border); border-radius: 0.5rem; background: var(--ofx-card); }
+
+/* List */
+.ofx-events-view .ofx-events-view__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.ofx-events-view .ofx-events-view__item { display: flex; gap: 1.25rem; padding: 1rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); transition: border-color 0.15s; }
+.ofx-events-view .ofx-events-view__item:hover { border-color: var(--ofx-teal); }
+.ofx-events-view .ofx-events-view__thumb { display: none; width: 8rem; height: 5rem; border-radius: 0.5rem; object-fit: cover; }
+.ofx-events-view .ofx-events-view__body { flex: 1; min-width: 0; }
+.ofx-events-view .ofx-events-view__title { margin-top: 0.25rem; font-weight: 600; }
+.ofx-events-view .ofx-events-view__desc { margin-top: 0.25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; color: var(--ofx-muted-foreground); }
+.ofx-events-view .ofx-events-view__meta { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: 0.5rem; font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+.ofx-events-view .ofx-events-view__meta span { display: inline-flex; align-items: center; gap: 0.25rem; }
+@container (min-width: 700px) { .ofx-events-view .ofx-events-view__thumb { display: block; } }
+
+/* Calendar */
+.ofx-events-view .ofx-events-view__cal { overflow: hidden; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-events-view .ofx-events-view__cal-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-bottom: 1px solid var(--ofx-border); }
+[dir="rtl"] .ofx-events-view .ofx-events-view__cal-head .ofx-icon { transform: rotate(180deg); }
+.ofx-events-view .ofx-events-view__cal-title { font-weight: 600; }
+.ofx-events-view .ofx-events-view__weekdays, .ofx-events-view .ofx-events-view__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.ofx-events-view .ofx-events-view__weekdays { border-bottom: 1px solid var(--ofx-border); background: var(--ofx-muted); text-align: center; font-size: 0.75rem; font-weight: 600; color: var(--ofx-muted-foreground); }
+.ofx-events-view .ofx-events-view__weekdays div { padding: 0.5rem 0; }
+.ofx-events-view .ofx-events-view__day { min-height: 7rem; min-width: 0; padding: 0.375rem; border-bottom: 1px solid var(--ofx-border); border-inline-end: 1px solid var(--ofx-border); }
+.ofx-events-view .ofx-events-view__day.is-blank { background: rgba(237, 241, 239, 0.4); }
+.ofx-events-view .ofx-events-view__num { font-size: 0.75rem; font-weight: 500; color: var(--ofx-muted-foreground); }
+.ofx-events-view .ofx-events-view__chips { display: grid; gap: 0.25rem; margin-top: 0.25rem; }
+.ofx-events-view .ofx-events-view__chip { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0.125rem 0.375rem; border-radius: 0.25rem; background: var(--ofx-teal-soft); color: var(--ofx-primary); font-size: 0.6875rem; font-weight: 500; }
+.ofx-events-view .ofx-events-view__chip.is-campaign { background: var(--ofx-warning-soft); color: var(--ofx-warning); }

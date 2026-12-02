@@ -1,0 +1,6 @@
+/* Web part: partners-strip */
+.ofx-partners-strip .ofx-partners-strip__grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ofx-partners-strip .ofx-partners-strip__card { padding: 1.5rem 1.25rem; text-align: center; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-partners-strip .ofx-partners-strip__name { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ofx-primary); }
+.ofx-partners-strip .ofx-partners-strip__role { margin-top: 0.25rem; font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+@container (min-width: 768px) { .ofx-partners-strip .ofx-partners-strip__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

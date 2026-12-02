@@ -1,0 +1,41 @@
+/* Web part: game-spotlight — home-page quiz + leaderboard on completion */
+.ofx-game-spotlight .ofx-game-spotlight__card { padding: 1.5rem; outline: none; }
+
+/* Intro */
+.ofx-game-spotlight .ofx-game-spotlight__intro { display: grid; gap: 1rem; align-items: center; justify-items: start; }
+.ofx-game-spotlight .ofx-game-spotlight__intro-icon { width: 3rem; height: 3rem; padding: 0.625rem; border-radius: var(--ofx-radius); background: var(--ofx-teal-soft); color: var(--ofx-teal); }
+.ofx-game-spotlight .ofx-game-spotlight__heading { font-size: 1.125rem; font-weight: 600; }
+@container (min-width: 640px) { .ofx-game-spotlight .ofx-game-spotlight__intro { grid-template-columns: auto 1fr auto; } }
+
+/* Play */
+.ofx-game-spotlight .ofx-game-spotlight__hud { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.875rem; }
+.ofx-game-spotlight .ofx-game-spotlight__timer { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 600; color: var(--ofx-warning); }
+.ofx-game-spotlight .ofx-game-spotlight__question { margin-top: 1.25rem; font-size: 1.125rem; font-weight: 600; }
+.ofx-game-spotlight .ofx-game-spotlight__answers { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.ofx-game-spotlight .ofx-game-spotlight__answer { justify-content: flex-start; height: auto; padding: 0.75rem 1rem; white-space: normal; text-align: start; line-height: 1.4; }
+.ofx-game-spotlight .ofx-game-spotlight__answer.is-correct { border-color: var(--ofx-success); background: var(--ofx-success-soft); }
+.ofx-game-spotlight .ofx-game-spotlight__answer.is-wrong { border-color: var(--ofx-destructive); background: var(--ofx-destructive-soft); }
+.ofx-game-spotlight .ofx-game-spotlight__letter { margin-inline-end: 0.25rem; font-weight: 600; color: var(--ofx-muted-foreground); }
+@container (min-width: 640px) { .ofx-game-spotlight .ofx-game-spotlight__answers { grid-template-columns: 1fr 1fr; } }
+
+/* Result */
+.ofx-game-spotlight .ofx-game-spotlight__result { display: grid; gap: 1.5rem; }
+.ofx-game-spotlight .ofx-game-spotlight__summary { text-align: center; }
+.ofx-game-spotlight .ofx-game-spotlight__summary-icon { width: 3rem; height: 3rem; margin: 0 auto 0.5rem; color: var(--ofx-warning); }
+.ofx-game-spotlight .ofx-game-spotlight__score { font-size: 3rem; font-weight: 800; line-height: 1.1; color: var(--ofx-primary); }
+.ofx-game-spotlight .ofx-game-spotlight__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.25rem; }
+@container (min-width: 760px) { .ofx-game-spotlight .ofx-game-spotlight__result { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; } }
+
+/* Leaderboard */
+.ofx-game-spotlight .ofx-game-spotlight__board-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; font-weight: 600; }
+.ofx-game-spotlight .ofx-game-spotlight__trophy { color: var(--ofx-warning); }
+.ofx-game-spotlight .ofx-game-spotlight__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.375rem; margin-top: 0.75rem; }
+.ofx-game-spotlight .ofx-game-spotlight__row { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-size: 0.875rem; }
+.ofx-game-spotlight .ofx-game-spotlight__row.is-top { background: var(--ofx-muted); }
+.ofx-game-spotlight .ofx-game-spotlight__row.is-me { background: var(--ofx-teal-soft); font-weight: 600; }
+.ofx-game-spotlight .ofx-game-spotlight__rank { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; font-size: 0.75rem; font-weight: 700; color: var(--ofx-muted-foreground); }
+.ofx-game-spotlight .ofx-game-spotlight__rank.is-first { background: var(--ofx-warning); color: var(--ofx-on-primary); }
+.ofx-game-spotlight .ofx-game-spotlight__rank.is-podium { background: var(--ofx-primary); color: var(--ofx-on-primary); }
+.ofx-game-spotlight .ofx-game-spotlight__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ofx-game-spotlight .ofx-game-spotlight__org { font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+.ofx-game-spotlight .ofx-game-spotlight__points { width: 3rem; text-align: end; font-weight: 600; color: var(--ofx-primary); }

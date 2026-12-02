@@ -1,0 +1,7 @@
+/* Web part: champion-interest-form */
+.ofx-champion-interest-form .ofx-champion-interest-form__panel { height: 100%; }
+.ofx-champion-interest-form .ofx-champion-interest-form__title { font-size: 1.125rem; font-weight: 600; }
+.ofx-champion-interest-form .ofx-champion-interest-form__intro { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); }
+.ofx-champion-interest-form .ofx-champion-interest-form__done { margin-top: 0.75rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: var(--ofx-success-soft); color: var(--ofx-success); font-size: 0.875rem; }
+.ofx-champion-interest-form .ofx-champion-interest-form__form { margin-top: 1rem; }
+.ofx-champion-interest-form .ofx-btn { margin-top: 1rem; }

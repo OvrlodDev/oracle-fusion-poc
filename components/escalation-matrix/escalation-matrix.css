@@ -1,0 +1,7 @@
+/* Web part: escalation-matrix */
+.ofx-escalation-matrix .ofx-escalation-matrix__wrap { overflow-x: auto; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-escalation-matrix .ofx-escalation-matrix__table { min-width: 36rem; font-size: 0.875rem; }
+.ofx-escalation-matrix .ofx-escalation-matrix__table th { height: 2.5rem; padding: 0 0.75rem; background: var(--ofx-muted); text-align: start; font-weight: 500; color: var(--ofx-muted-foreground); }
+.ofx-escalation-matrix .ofx-escalation-matrix__table td { padding: 0.75rem; border-top: 1px solid var(--ofx-border); vertical-align: middle; }
+.ofx-escalation-matrix .ofx-escalation-matrix__table tbody tr:hover { background: rgba(237, 241, 239, 0.5); }
+.ofx-escalation-matrix .ofx-escalation-matrix__level { font-weight: 600; color: var(--ofx-primary); }

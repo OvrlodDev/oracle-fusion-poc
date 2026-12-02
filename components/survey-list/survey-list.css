@@ -1,0 +1,8 @@
+/* Web part: survey-list */
+.ofx-survey-list .ofx-survey-list__card { display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-survey-list .ofx-survey-list__top { display: flex; align-items: center; justify-content: space-between; }
+.ofx-survey-list .ofx-survey-list__icon { color: var(--ofx-teal); }
+.ofx-survey-list .ofx-survey-list__title { margin-top: 0.75rem; font-weight: 600; }
+.ofx-survey-list .ofx-survey-list__desc { flex: 1; margin-top: 0.25rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); }
+.ofx-survey-list .ofx-survey-list__meta { margin-top: 0.75rem; font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+.ofx-survey-list .ofx-survey-list__btn { margin-top: 1rem; }

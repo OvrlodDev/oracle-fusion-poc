@@ -1,0 +1,9 @@
+/* Web part: activity-list */
+.ofx-activity-list .ofx-activity-list__card { display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-activity-list .ofx-activity-list__top { display: flex; align-items: center; justify-content: space-between; }
+.ofx-activity-list .ofx-activity-list__seats { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+.ofx-activity-list .ofx-activity-list__title { margin-top: 0.75rem; font-weight: 600; }
+.ofx-activity-list .ofx-activity-list__desc { flex: 1; margin-top: 0.25rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); }
+.ofx-activity-list .ofx-activity-list__meta { display: grid; gap: 0.25rem; margin-top: 0.75rem; font-size: 0.75rem; color: var(--ofx-muted-foreground); }
+.ofx-activity-list .ofx-activity-list__meta p { display: flex; align-items: center; gap: 0.25rem; }
+.ofx-activity-list .ofx-activity-list__btn { margin-top: 1rem; }

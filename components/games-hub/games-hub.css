@@ -1,0 +1,9 @@
+/* Web part: games-hub */
+.ofx-games-hub .ofx-games-hub__tile { display: block; padding: 1.25rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+.ofx-games-hub .ofx-games-hub__tile:hover { transform: translateY(-2px); border-color: var(--ofx-teal); box-shadow: var(--ofx-shadow-elevated); }
+.ofx-games-hub .ofx-games-hub__icon { display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: var(--ofx-radius); background: var(--ofx-brand-gradient); color: var(--ofx-on-primary); }
+.ofx-games-hub .ofx-games-hub__icon .ofx-icon { width: 1.5rem; height: 1.5rem; }
+.ofx-games-hub .ofx-games-hub__title { margin-top: 1rem; font-weight: 600; }
+.ofx-games-hub .ofx-games-hub__tile:hover .ofx-games-hub__title { color: var(--ofx-primary); }
+.ofx-games-hub .ofx-games-hub__desc { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); }
+.ofx-games-hub .ofx-games-hub__best { margin-top: 0.75rem; }

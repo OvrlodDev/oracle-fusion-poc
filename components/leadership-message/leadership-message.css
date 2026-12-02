@@ -1,0 +1,9 @@
+/* Web part: leadership-message */
+.ofx-leadership-message .ofx-leadership-message__panel { display: grid; align-items: center; gap: 2rem; overflow: hidden; padding: 1.5rem; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius-lg); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-leadership-message .ofx-leadership-message__eyebrow { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ofx-teal); }
+.ofx-leadership-message .ofx-leadership-message__quote-icon { width: 2rem; height: 2rem; margin-top: 1rem; color: rgba(11, 158, 145, 0.4); }
+.ofx-leadership-message .ofx-leadership-message__quote { margin-top: 0.5rem; font-size: 1.25rem; font-weight: 500; line-height: 1.6; }
+.ofx-leadership-message .ofx-leadership-message__author { margin-top: 1.25rem; font-weight: 600; }
+.ofx-leadership-message .ofx-leadership-message__role { font-size: 0.875rem; color: var(--ofx-muted-foreground); }
+.ofx-leadership-message .ofx-leadership-message__more { margin-top: 1.25rem; }
+@container (min-width: 768px) { .ofx-leadership-message .ofx-leadership-message__panel { grid-template-columns: 1fr 1fr; padding: 2rem; } }

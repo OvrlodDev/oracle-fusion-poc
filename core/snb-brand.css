@@ -1,0 +1,184 @@
+/*!
+ * SNB brand theme — applies the Saudi National Bank Brand Guidelines (2026) to the pages that opt in.
+ *
+ * HOW IT IS SCOPED
+ *  Everything below is prefixed with `body.snb-brand`. A page only gets the SNB look when its <body> has
+ *  class="ofx-demo snb-brand" AND it links this file after the component stylesheets. Pages that don't
+ *  (e.g. news, faqs, events) keep the original look, untouched.
+ *
+ * WHAT IS IN HERE
+ *  1  Font            Neo Sans (brand) with a free fallback until the licensed files are supplied
+ *  2  Colour tokens   Forest / Dark / Lime / Lemon Green, Slate, Orange — from the guideline's palette page
+ *  3  Gradients       Forest→Dark and Dark→Lime only (the two gradients the guideline allows)
+ *  4  Logo            Header (primary logo on white) and footer (white logo on Forest Green)
+ *  5  Accents         Lime used sparingly for highlights; Orange only for warnings
+ *
+ * Brand palette (guideline p.11):
+ *   Forest Green #034638 · Dark Green #006A52 · Lime Green #84BD00 · Lemon Green #C5E86C · Slate #425563 · Orange #EF9600
+ */
+
+/* =====================================================================
+ * 1. Font — Neo Sans
+ *  Neo Sans is a licensed font and was not in the supplied pack. Once SNB provide the files, drop them in
+ *  assets/snb/fonts/ and uncomment the @font-face blocks; no other change is needed.
+ * =================================================================== */
+/*
+@font-face { font-family: "Neo Sans"; font-weight: 300; src: url("../assets/snb/fonts/NeoSans-Light.woff2") format("woff2"); }
+@font-face { font-family: "Neo Sans"; font-weight: 400; src: url("../assets/snb/fonts/NeoSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Neo Sans"; font-weight: 500; src: url("../assets/snb/fonts/NeoSans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Neo Sans"; font-weight: 700; src: url("../assets/snb/fonts/NeoSans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Neo Sans Arabic"; font-weight: 400; src: url("../assets/snb/fonts/NeoSansArabic-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Neo Sans Arabic"; font-weight: 700; src: url("../assets/snb/fonts/NeoSansArabic-Bold.woff2") format("woff2"); }
+*/
+
+/* =====================================================================
+ * 2. Tokens — every component reads these, so re-pointing them re-colours the whole page.
+ * =================================================================== */
+body.snb-brand {
+  --snb-forest: #034638;
+  --snb-dark: #006a52;
+  --snb-lime: #84bd00;
+  --snb-lemon: #c5e86c;
+  --snb-slate: #425563;
+  --snb-orange: #ef9600;
+
+  --ofx-font: "Neo Sans", "Neo Sans Arabic", "Nunito Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --ofx-background: #f3f6f4;
+  --ofx-foreground: #17262c;
+  --ofx-card: #ffffff;
+  --ofx-primary: var(--snb-forest);
+  --ofx-primary-hover: var(--snb-dark);
+  --ofx-primary-deep: var(--snb-forest);
+  --ofx-on-primary: #ffffff;
+  --ofx-secondary: #e6f0ec;
+  --ofx-secondary-foreground: var(--snb-forest);
+  --ofx-muted: #ecf0ee;
+  --ofx-muted-foreground: var(--snb-slate);
+  --ofx-accent: #eaf4d4;            /* light tint of Lemon Green: hover / selected backgrounds */
+  --ofx-teal: var(--snb-dark);      /* "teal" in the POC = the brand's mid green; keeps white text readable */
+  --ofx-teal-soft: #e8f4c8;
+  --ofx-success: #006a52;
+  --ofx-success-soft: #e1f1d0;
+  --ofx-warning: #a35f00;           /* Orange, darkened for text contrast */
+  --ofx-warning-soft: #fff0d1;
+  --ofx-border: #dbe3df;
+  --ofx-input: #cdd8d3;
+  --ofx-chart-3: var(--snb-lime);
+
+  --ofx-radius: 0.75rem;
+  --ofx-shadow-card: 0 1px 2px rgba(3, 70, 56, 0.06), 0 4px 16px rgba(3, 70, 56, 0.07);
+  --ofx-shadow-elevated: 0 10px 30px rgba(3, 70, 56, 0.18);
+
+  /* 3. Gradients — Forest→Dark Green (banners, cards) and a Dark→Lime hairline for accents */
+  --ofx-brand-gradient: linear-gradient(120deg, var(--snb-forest) 0%, var(--snb-dark) 100%);
+  --ofx-hero-gradient: linear-gradient(90deg, rgba(3, 70, 56, 0.94) 0%, rgba(3, 70, 56, 0.72) 52%, rgba(0, 106, 82, 0.25) 100%);
+  --snb-accent-gradient: linear-gradient(90deg, var(--snb-dark), var(--snb-lime));
+}
+
+body.snb-brand { font-family: var(--ofx-font); }
+body.snb-brand :is(h1, h2, h3) { letter-spacing: -0.01em; }
+
+/* Focus ring: Lime is visible on both white and Forest Green */
+body.snb-brand .ofx-scope :focus-visible { outline-color: var(--snb-lime); }
+
+/* =====================================================================
+ * Shared primitives
+ * =================================================================== */
+body.snb-brand .ofx-scope .ofx-btn--teal:not(:disabled):hover { background: var(--snb-forest); }
+body.snb-brand .ofx-scope .ofx-btn--hero { color: var(--snb-forest); }
+body.snb-brand .ofx-scope .ofx-btn--hero:not(:disabled):hover { background: var(--snb-lemon); }
+body.snb-brand .ofx-scope .ofx-btn--outline:not(:disabled):hover,
+body.snb-brand .ofx-scope .ofx-btn--ghost:not(:disabled):hover { background: var(--ofx-accent); color: var(--snb-forest); }
+body.snb-brand .ofx-scope .ofx-badge--teal { background: var(--ofx-teal-soft); color: var(--snb-forest); }
+body.snb-brand .ofx-scope .ofx-card--hover:hover { border-color: var(--snb-lime); }
+body.snb-brand .ofx-scope .ofx-input:focus,
+body.snb-brand .ofx-scope .ofx-select:focus,
+body.snb-brand .ofx-scope .ofx-textarea:focus { border-color: var(--snb-dark); box-shadow: 0 0 0 1px var(--snb-dark); }
+body.snb-brand .ofx-scope .ofx-progress__bar { background: var(--snb-accent-gradient); }
+body.snb-brand .ofx-scope .ofx-section-header__title { color: var(--snb-forest); font-weight: 700; }
+body.snb-brand .ofx-scope .ofx-view-all { color: var(--snb-dark); }
+body.snb-brand .ofx-scope .ofx-skeleton { background: linear-gradient(90deg, var(--ofx-muted) 25%, #f7faf8 37%, var(--ofx-muted) 63%); background-size: 400% 100%; }
+body.snb-brand .ofx-modal__backdrop { background: rgba(3, 40, 32, 0.65); }
+
+/* =====================================================================
+ * 4. Header — SNB brandmark (primary colourway on a white bar)
+ *  The POC's text "SNB" chip is replaced by the real artwork; header.js is not touched.
+ *  Clear space: the logo gets a margin equal to roughly one arch height.
+ * =================================================================== */
+body.snb-brand .ofx-site-header .ofx-site-header__bar { background: rgba(255, 255, 255, 0.97); border-bottom: 0; box-shadow: 0 1px 0 var(--ofx-border); }
+body.snb-brand .ofx-site-header .ofx-site-header__rolebar { background: var(--snb-forest); }
+body.snb-brand .ofx-site-header .ofx-site-header__poc { background: var(--snb-lime); color: var(--snb-forest); }
+body.snb-brand .ofx-site-header .ofx-site-header__main { gap: 1.25rem; padding-top: 0.875rem; padding-bottom: 0.875rem; }
+body.snb-brand .ofx-site-header .ofx-site-header__logo { gap: 1rem; }
+body.snb-brand .ofx-site-header .ofx-site-header__mark {
+  display: block; flex-shrink: 0; width: 4.9rem; height: 2.4rem; padding: 0; border-radius: 0;
+  background: url("../assets/snb/snb-logo-primary.svg") left center / contain no-repeat;
+  font-size: 0; line-height: 0; color: transparent; overflow: hidden;
+}
+body.snb-brand .ofx-site-header .ofx-site-header__name {
+  padding-inline-start: 1rem; border-inline-start: 2px solid var(--snb-lime);
+  color: var(--snb-forest); font-weight: 700; letter-spacing: 0.01em;
+}
+body.snb-brand .ofx-site-header .ofx-site-header__avatar { background: var(--snb-dark); }
+body.snb-brand .ofx-site-header .ofx-site-header__nav { border-top: 1px solid var(--ofx-border); }
+body.snb-brand .ofx-site-header .ofx-site-header__navlink { color: var(--snb-slate); font-weight: 600; }
+body.snb-brand .ofx-site-header .ofx-site-header__navlink:hover,
+body.snb-brand .ofx-site-header .ofx-site-header__navlink.is-active { color: var(--snb-forest); }
+body.snb-brand .ofx-site-header a.ofx-site-header__navlink.is-active::after { height: 3px; background: var(--snb-lime); }
+body.snb-brand .ofx-site-header .ofx-site-header__dropitem:hover,
+body.snb-brand .ofx-site-header .ofx-site-header__dropitem.is-active,
+body.snb-brand .ofx-site-header .ofx-site-header__sheetlink.is-active { background: var(--ofx-accent); color: var(--snb-forest); }
+
+/* =====================================================================
+ * Footer — white logo on Forest Green (guideline: Forest Green is the preferred background behind the logo)
+ * =================================================================== */
+body.snb-brand .ofx-site-footer .ofx-site-footer__bar { background: var(--snb-forest); }
+body.snb-brand .ofx-site-footer .ofx-site-footer__brand {
+  font-size: 0; line-height: 0; color: transparent;   /* hides the POC text line; replaced by the logo */
+}
+body.snb-brand .ofx-site-footer .ofx-site-footer__brand::before {
+  content: ""; display: block; width: 7.5rem; height: 3.65rem;
+  background: url("../assets/snb/snb-logo-white.svg") left center / contain no-repeat;
+}
+body.snb-brand .ofx-site-footer .ofx-site-footer__brand::after {
+  content: "Oracle Fusion Transformation"; display: block; margin-top: 0.75rem;
+  font-size: 0.9375rem; line-height: 1.3; font-weight: 700; color: #fff; letter-spacing: 0.01em;
+}
+body.snb-brand .ofx-site-footer .ofx-site-footer__tagline { color: var(--snb-lemon); font-weight: 500; }
+body.snb-brand .ofx-site-footer .ofx-site-footer__heading { color: var(--snb-lime); }
+body.snb-brand .ofx-site-footer .ofx-site-footer__legal { border-top-color: rgba(197, 232, 108, 0.25); }
+
+/* =====================================================================
+ * Page banner (About / Games / Champions / Training) and Hero (Home)
+ * =================================================================== */
+body.snb-brand .ofx-page-banner .ofx-page-banner__band { position: relative; background: var(--ofx-brand-gradient); }
+body.snb-brand .ofx-page-banner .ofx-page-banner__band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--snb-accent-gradient); }
+body.snb-brand .ofx-page-banner .ofx-page-banner__title { font-weight: 700; }
+body.snb-brand .ofx-hero-banner .ofx-hero-banner__stage { background: var(--snb-forest); }
+body.snb-brand .ofx-hero-banner .ofx-hero-banner__tagline { color: var(--snb-lemon); }
+body.snb-brand .ofx-hero-banner .ofx-hero-banner__dot.is-active { background: var(--snb-lime); }
+
+/* =====================================================================
+ * Components — small, targeted refinements (colours otherwise flow from the tokens)
+ * =================================================================== */
+/* Login gate */
+body.snb-brand .ofx-login-gate__screen {
+  background: linear-gradient(135deg, rgba(3, 70, 56, 0.12), var(--ofx-background) 50%, rgba(132, 189, 0, 0.14)), var(--ofx-background);
+}
+body.snb-brand .ofx-login-gate .ofx-login-gate__brand { color: var(--snb-dark); }
+
+/* Home: program overview card + stat tiles */
+body.snb-brand .ofx-program-overview .ofx-program-overview__eyebrow { background: var(--ofx-teal-soft); color: var(--snb-forest); }
+body.snb-brand .ofx-key-stats .ofx-key-stats__icon { color: var(--snb-lime); }
+
+/* Leadership quote */
+body.snb-brand .ofx-leadership-message .ofx-leadership-message__eyebrow { color: var(--snb-dark); }
+
+/* About: scope cards keep a 4px top rule — Lime, the brand's highlight colour */
+body.snb-brand .ofx-program-scope .ofx-program-scope__card { border-top-color: var(--snb-lime); }
+
+/* Games: hover outline, prize icon */
+body.snb-brand .ofx-games-hub .ofx-games-hub__tile:hover { border-color: var(--snb-lime); }
+body.snb-brand .ofx-contests .ofx-contests__prize .ofx-icon { color: var(--snb-dark); }
+body.snb-brand .ofx-leaderboard .ofx-leaderboard__row.is-me { background: var(--ofx-teal-soft); }

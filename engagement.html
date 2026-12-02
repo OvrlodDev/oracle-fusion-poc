@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engagement – SNB Oracle Fusion Transformation</title>
+  <meta name="description" content="Central information hub for SNB's Oracle Fusion Transformation Program.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <!-- Demo page: in SharePoint each data-ofx-component block below is its own web part. -->
+  <link rel="stylesheet" href="core/ofx-core.css">
+  <link rel="stylesheet" href="components/login-gate/login-gate.css">
+  <link rel="stylesheet" href="components/site-header/site-header.css">
+  <link rel="stylesheet" href="components/site-footer/site-footer.css">
+  <link rel="stylesheet" href="components/page-banner/page-banner.css">
+  <link rel="stylesheet" href="components/activity-list/activity-list.css">
+  <link rel="stylesheet" href="components/my-registrations/my-registrations.css">
+  <link rel="stylesheet" href="components/cta-card/cta-card.css">
+</head>
+<body class="ofx-demo">
+  <div data-ofx-component="login-gate"></div>
+  <div data-ofx-component="site-header"></div>
+  <main>
+    <div data-ofx-component="page-banner" data-ofx-props='{"title":"Employee Engagement","description":"Activities for SNB and ITQAN employees.","crumbs":[{"label":"Engagement"}]}'></div>
+    <div class="ofx-demo-container ofx-demo-stack">
+      <div data-ofx-component="activity-list"></div>
+      <div class="ofx-demo-cols">
+        <div data-ofx-component="my-registrations"></div>
+        <div data-ofx-component="cta-card"></div>
+      </div>
+    </div>
+  </main>
+  <div data-ofx-component="site-footer" style="margin-top:4rem"></div>
+
+  <script src="core/ofx-config.js"></script>
+  <script src="core/ofx-icons.js"></script>
+  <script src="core/ofx-core.js"></script>
+  <script src="core/ofx-data.js"></script>
+  <script src="core/ofx-services.js"></script>
+  <script src="components/login-gate/login-gate.js"></script>
+  <script src="components/site-header/site-header.js"></script>
+  <script src="components/site-footer/site-footer.js"></script>
+  <script src="components/page-banner/page-banner.js"></script>
+  <script src="components/activity-list/activity-list.js"></script>
+  <script src="components/my-registrations/my-registrations.js"></script>
+  <script src="components/cta-card/cta-card.js"></script>
+</body>
+</html>

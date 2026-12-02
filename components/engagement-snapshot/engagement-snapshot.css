@@ -1,0 +1,7 @@
+/* Web part: engagement-snapshot */
+.ofx-engagement-snapshot .ofx-engagement-snapshot__band { padding: 1.5rem; border-radius: var(--ofx-radius-lg); background: var(--ofx-teal-soft); }
+.ofx-engagement-snapshot .ofx-grid { gap: 1rem; }
+.ofx-engagement-snapshot .ofx-engagement-snapshot__card { padding: 1rem; border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-engagement-snapshot .ofx-engagement-snapshot__title { margin-top: 0.5rem; font-weight: 600; }
+.ofx-engagement-snapshot .ofx-engagement-snapshot__desc { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ofx-muted-foreground); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ofx-engagement-snapshot .ofx-engagement-snapshot__date { display: flex; align-items: center; gap: 0.25rem; margin-top: 0.75rem; font-size: 0.75rem; color: var(--ofx-muted-foreground); }

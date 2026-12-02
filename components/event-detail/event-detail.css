@@ -1,0 +1,10 @@
+/* Web part: event-detail */
+.ofx-event-detail .ofx-event-detail__panel { overflow: hidden; border: 1px solid var(--ofx-border); border-radius: var(--ofx-radius); background: var(--ofx-card); box-shadow: var(--ofx-shadow-card); }
+.ofx-event-detail .ofx-event-detail__img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+.ofx-event-detail .ofx-event-detail__body { padding: 2rem; }
+.ofx-event-detail .ofx-event-detail__facts { display: grid; gap: 0.75rem; margin-top: 1rem; font-size: 0.875rem; }
+.ofx-event-detail .ofx-event-detail__facts p { display: flex; align-items: center; gap: 0.5rem; }
+.ofx-event-detail .ofx-event-detail__facts .ofx-icon { color: var(--ofx-teal); }
+.ofx-event-detail .ofx-event-detail__desc { margin-top: 1.5rem; line-height: 1.65; color: rgba(16, 30, 26, 0.85); }
+.ofx-event-detail .ofx-event-detail__back { margin-top: 1.5rem; }
+@container (min-width: 600px) { .ofx-event-detail .ofx-event-detail__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training – SNB Oracle Fusion Transformation</title>
+  <meta name="description" content="Central information hub for SNB's Oracle Fusion Transformation Program.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&display=swap">
+  <!-- Demo page: in SharePoint each data-ofx-component block below is its own web part. -->
+  <link rel="stylesheet" href="core/ofx-core.css">
+  <link rel="stylesheet" href="components/login-gate/login-gate.css">
+  <link rel="stylesheet" href="components/site-header/site-header.css">
+  <link rel="stylesheet" href="components/site-footer/site-footer.css">
+  <link rel="stylesheet" href="components/page-banner/page-banner.css">
+  <link rel="stylesheet" href="components/learning-paths/learning-paths.css">
+  <link rel="stylesheet" href="components/training-catalog/training-catalog.css">
+  <!-- SNB brand theme (scoped to <body class="snb-brand">) -->
+  <link rel="stylesheet" href="core/snb-brand.css">
+</head>
+<body class="ofx-demo snb-brand">
+  <div data-ofx-component="login-gate"></div>
+  <div data-ofx-component="site-header" data-ofx-props='{"showSearch":false,"pages":["home","about","training","champions","games"]}'></div>
+  <main>
+    <div data-ofx-component="page-banner" data-ofx-props='{"title":"Training & Learning","description":"Role-based learning to get you ready for Oracle Fusion.","crumbs":[{"label":"Training"}]}'></div>
+    <div class="ofx-demo-container ofx-demo-stack">
+      <div data-ofx-component="learning-paths"></div>
+      <div data-ofx-component="training-catalog" data-ofx-props='{"title":"Training catalog"}'></div>
+    </div>
+  </main>
+  <div data-ofx-component="site-footer" style="margin-top:4rem"></div>
+
+  <script src="core/ofx-config.js"></script>
+  <script src="core/ofx-icons.js"></script>
+  <script src="core/ofx-core.js"></script>
+  <script src="core/ofx-data.js"></script>
+  <script src="core/ofx-services.js"></script>
+  <script src="components/login-gate/login-gate.js"></script>
+  <script src="components/site-header/site-header.js"></script>
+  <script src="components/site-footer/site-footer.js"></script>
+  <script src="components/page-banner/page-banner.js"></script>
+  <script src="components/learning-paths/learning-paths.js"></script>
+  <script src="components/training-catalog/training-catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* Web part: home-block */
+.ofx-home-block .ofx-home-block__eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ofx-success); }
+.ofx-home-block .ofx-home-block__title { margin-top: 0.25rem; font-size: 1.875rem; font-weight: 800; line-height: 1.2; color: var(--ofx-primary); }
+.ofx-home-block .ofx-home-block__subtitle { margin-top: 0.375rem; font-size: 1.125rem; font-weight: 600; color: var(--ofx-foreground); }
+.ofx-home-block .ofx-home-block__text { margin-top: 1rem; max-width: 60rem; line-height: 1.75; font-size: 1.0625rem; color: rgba(16, 30, 26, 0.85); }
+.ofx-home-block .ofx-home-block__intro { padding: 1rem 0 0.5rem; text-align: center; }
+.ofx-home-block .ofx-home-block__intro .ofx-home-block__text { margin-left: auto; margin-right: auto; margin-bottom: 1.5rem; }
+.ofx-home-block .ofx-home-block__tiles { display: grid; gap: 1rem; margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.ofx-home-block .ofx-home-block__tile { position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; border-radius: var(--ofx-radius); background: var(--ofx-card); border: 1px solid var(--ofx-border); border-bottom: 4px solid var(--snb-lime, #84bd00); box-shadow: var(--ofx-shadow-card); }
+.ofx-home-block .ofx-home-block__tile-icon { display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border-radius: 0.75rem; background: var(--ofx-brand-gradient); color: #fff; }
+.ofx-home-block .ofx-home-block__tile-num { position: absolute; top: 0.75rem; right: 1rem; font-size: 1.75rem; font-weight: 800; color: var(--ofx-teal-soft); }
+.ofx-home-block .ofx-home-block__tile-title { font-weight: 700; line-height: 1.35; color: var(--ofx-primary); }
+.ofx-home-block .ofx-home-block__cards { display: grid; gap: 1.25rem; margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.ofx-home-block .ofx-home-block__card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; border-radius: var(--ofx-radius); background: var(--ofx-card); border: 1px solid var(--ofx-border); box-shadow: var(--ofx-shadow-card); text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+.ofx-home-block .ofx-home-block__card:hover { transform: translateY(-3px); box-shadow: var(--ofx-shadow-elevated); }
+.ofx-home-block .ofx-home-block__card-icon { display: inline-flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; border-radius: 0.75rem; background: var(--ofx-brand-gradient); color: #fff; }
+.ofx-home-block .ofx-home-block__card h3 { margin-top: 0.5rem; font-size: 1.25rem; font-weight: 700; color: var(--ofx-primary); }
+.ofx-home-block .ofx-home-block__card p { flex: 1; font-size: 0.9375rem; line-height: 1.6; color: rgba(16, 30, 26, 0.8); }
+.ofx-home-block .ofx-home-block__card-link { display: inline-flex; align-items: center; gap: 0.375rem; margin-top: 0.5rem; font-weight: 700; color: var(--ofx-success); }
+.ofx-home-block .ofx-home-block__phases { padding: 2rem 2.25rem; border-radius: var(--ofx-radius); background: var(--ofx-teal-soft); }
+.ofx-home-block .ofx-home-block__steps { display: grid; gap: 1rem; margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); counter-reset: s; }
+.ofx-home-block .ofx-home-block__steps li { display: flex; align-items: center; gap: 0.75rem; padding: 1rem; border-radius: 0.75rem; background: var(--ofx-card); font-weight: 700; color: var(--ofx-primary); box-shadow: var(--ofx-shadow-card); }
+.ofx-home-block .ofx-home-block__step-num { display: inline-flex; flex: none; width: 2rem; height: 2rem; align-items: center; justify-content: center; border-radius: 50%; background: var(--ofx-primary); color: #fff; }
+.ofx-home-block .ofx-home-block__band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 2.25rem 2.5rem; border-radius: var(--ofx-radius); background: var(--ofx-brand-gradient); color: #fff; border-left: 8px solid var(--snb-lime, #84bd00); }
+.ofx-home-block .ofx-home-block__band-title { font-size: 1.625rem; font-weight: 800; }
+.ofx-home-block .ofx-home-block__band-text { margin-top: 0.5rem; max-width: 46rem; line-height: 1.7; }
