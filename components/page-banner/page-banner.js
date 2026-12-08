@@ -33,7 +33,7 @@
       if (d) crumbs.push({ label: d.crumb(item) });
       var chev = OFX.icon("chevron-right", "ofx-page-banner__chev");
       return '<section class="ofx-page-banner__band"><div class="ofx-page-banner__inner">' +
-        '<nav aria-label="Breadcrumb"><ol class="ofx-page-banner__crumbs"><li><a href="' + OFX.url("home") + '">' + OFX.icon("home", "ofx-page-banner__home") + "Home</a></li>" +
+        '<nav aria-label="' + e(OFX.t("Breadcrumb")) + '"><ol class="ofx-page-banner__crumbs"><li><a href="' + OFX.url("home") + '">' + OFX.icon("home", "ofx-page-banner__home") + e(OFX.t("Home")) + "</a></li>" +
         crumbs.map(function (c) {
           return "<li>" + chev + (c.page ? '<a href="' + OFX.url(c.page) + '">' + e(c.label) + "</a>" : '<span aria-current="page">' + e(c.label) + "</span>") + "</li>";
         }).join("") + "</ol></nav>" +

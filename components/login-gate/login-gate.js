@@ -18,11 +18,11 @@
       if (!on) return "";
       var e = OFX.esc;
       return '<div class="ofx-login-gate__screen"><form class="ofx-login-gate__form" data-submit="signin" novalidate>' +
-        '<div class="ofx-login-gate__head"><p class="ofx-login-gate__brand">SNB</p><h1 class="ofx-login-gate__title">Oracle Fusion Transformation</h1><p class="ofx-muted">Sign in to continue</p></div>' +
-        '<div class="ofx-field"><label class="ofx-label" for="' + inst.id("user") + '">Username</label><input class="ofx-input" id="' + inst.id("user") + '" name="username" autocomplete="username" required value="' + e(inst.state.user) + '"></div>' +
-        '<div class="ofx-field"><label class="ofx-label" for="' + inst.id("pass") + '">Password</label><input class="ofx-input" id="' + inst.id("pass") + '" name="password" type="password" autocomplete="current-password" required></div>' +
+        '<div class="ofx-login-gate__head"><p class="ofx-login-gate__brand">SNB</p><h1 class="ofx-login-gate__title">' + e(OFX.t("Oracle Fusion Transformation")) + '</h1><p class="ofx-muted">' + e(OFX.t("Sign in to continue")) + '</p></div>' +
+        '<div class="ofx-field"><label class="ofx-label" for="' + inst.id("user") + '">' + e(OFX.t("Username")) + '</label><input class="ofx-input" id="' + inst.id("user") + '" name="username" autocomplete="username" required value="' + e(inst.state.user) + '"></div>' +
+        '<div class="ofx-field"><label class="ofx-label" for="' + inst.id("pass") + '">' + e(OFX.t("Password")) + '</label><input class="ofx-input" id="' + inst.id("pass") + '" name="password" type="password" autocomplete="current-password" required></div>' +
         (inst.state.error ? '<p class="ofx-login-gate__error" role="alert">' + e(inst.state.error) + "</p>" : "") +
-        '<button type="submit" class="ofx-btn ofx-btn--primary ofx-btn--block">Sign in</button></form></div>';
+        '<button type="submit" class="ofx-btn ofx-btn--primary ofx-btn--block">' + e(OFX.t("Sign in")) + "</button></form></div>";
     },
     afterRender: function (inst) {
       var u = inst.el.querySelector("input[name=username]");
@@ -35,7 +35,7 @@
           OFX.storage.write(OFX.storage.keys.session, true);
           inst.setState({ error: "" });
         } else {
-          inst.setState({ error: "Incorrect username or password.", user: user });
+          inst.setState({ error: OFX.t("Incorrect username or password."), user: user });
         }
       },
     },

@@ -28,6 +28,7 @@
   OFX.esc = function (v) { return v === null || v === undefined ? "" : String(v).replace(/[&<>"']/g, function (c) { return ESC[c]; }); };
   OFX.cx = function () { return Array.prototype.filter.call(arguments, Boolean).join(" "); };
   OFX.config = function () { return w.OFX_CONFIG || { pages: {} }; };
+  OFX.t = function (s) { return (w.OFX_I18N && w.OFX_I18N[s]) || s; };
 
   OFX.formatDate = function (iso, opts) {
     return new Date(iso).toLocaleDateString("en-GB", opts || { day: "numeric", month: "short", year: "numeric" });

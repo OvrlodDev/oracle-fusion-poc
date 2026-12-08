@@ -35,6 +35,15 @@
       contestDetail: "contest-detail.html",
       resources: "resources.html",
     },
+    altLang: "ar",
+    altLabel: "العربية",
+    altPages: {
+      home: "index-summary-updated-ar.html",
+      about: "about-updated-ar.html",
+      training: "how-to-guides-ar.html",
+      champions: "change-champions-updated-ar.html",
+      games: "games-updated-ar.html",
+    },
     demoLogin: true,
     today: "2026-10-16",
   };

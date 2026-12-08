@@ -1,0 +1,9 @@
+/* Arabic (right-to-left) adjustments. Linked only by the *-ar.html pages, after snb-brand.css. */
+html[lang="ar"] body.snb-brand, html[lang="ar"] .ofx-scope, html[lang="ar"] .ofx-modal, html[lang="ar"] .ofx-toasts { --ofx-font: "Neo Sans Arabic", "Tajawal", "Segoe UI", Tahoma, sans-serif; font-family: var(--ofx-font); }
+/* Letter spacing breaks joined Arabic letters */
+html[lang="ar"] body.snb-brand *, html[lang="ar"] body.snb-brand .ofx-scope * { letter-spacing: 0 !important; }
+html[lang="ar"] .ofx-home-block .ofx-home-block__tile-num { right: auto; left: 1rem; }
+html[lang="ar"] .ofx-home-block .ofx-home-block__band { border-left: 0; border-right: 8px solid var(--snb-lime, #84bd00); }
+html[lang="ar"] .ofx-home-block .ofx-icon-arrow, html[lang="ar"] .ofx-home-block .ofx-btn .ofx-icon, html[lang="ar"] .ofx-home-block__card-link .ofx-icon, html[lang="ar"] .ofx-page-banner__chev { transform: scaleX(-1); }
+html[lang="ar"] .ofx-site-header .ofx-site-header__sheet { right: auto; left: 0; }
+html[lang="ar"] body.snb-brand .ofx-site-header .ofx-site-header__name { font-size: 0.8125rem; line-height: 0.95rem; }

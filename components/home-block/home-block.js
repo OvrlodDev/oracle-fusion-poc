@@ -25,7 +25,7 @@
     },
     linkcards: function (p) {
       return "<section>" + head(p) + '<div class="ofx-home-block__cards">' + p.items.map(function (i) {
-        return '<a class="ofx-home-block__card" href="' + OFX.url(i.page) + '"><span class="ofx-home-block__card-icon">' + OFX.icon(i.icon) + "</span><h3>" + e(i.title) + "</h3><p>" + e(i.text) + '</p><span class="ofx-home-block__card-link">Open ' + arrow() + "</span></a>";
+        return '<a class="ofx-home-block__card" href="' + OFX.url(i.page) + '"><span class="ofx-home-block__card-icon">' + OFX.icon(i.icon) + "</span><h3>" + e(i.title) + "</h3><p>" + e(i.text) + '</p><span class="ofx-home-block__card-link">' + e(OFX.t("Open")) + " " + arrow() + "</span></a>";
       }).join("") + "</div></section>";
     },
     phases: function (p) {

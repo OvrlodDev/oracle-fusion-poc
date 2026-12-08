@@ -23,9 +23,9 @@
 
       var roleBar = inst.props.showRoleSwitcher
         ? '<div class="ofx-site-header__rolebar"><div class="ofx-site-header__inner ofx-site-header__rolebar-inner">' +
-          '<span class="ofx-site-header__poc">POC Demo – Role Switcher</span>' +
-          '<label for="' + inst.id("role") + '">View as:</label>' +
-          '<select id="' + inst.id("role") + '" class="ofx-site-header__role" data-change="role">' + OFX.ui.options(OFX.USER_TYPES, u.userType) + "</select></div></div>"
+          '<span class="ofx-site-header__poc">' + e(OFX.t("POC Demo – Role Switcher")) + '</span>' +
+          '<label for="' + inst.id("role") + '">' + e(OFX.t("View as:")) + '</label>' +
+          '<select id="' + inst.id("role") + '" class="ofx-site-header__role" data-change="role">' + OFX.USER_TYPES.map(function (v) { return '<option value="' + e(v) + '"' + (v === u.userType ? " selected" : "") + ">" + e(OFX.t(v)) + "</option>"; }).join("") + "</select></div></div>"
         : "";
 
       var results = "";
@@ -47,21 +47,22 @@
 
       return '<header class="ofx-site-header__bar">' + roleBar +
         '<div class="ofx-site-header__inner ofx-site-header__main">' +
-        '<a class="ofx-site-header__logo" href="' + OFX.url("home") + '" aria-label="SNB Oracle Fusion Transformation – Home"><span class="ofx-site-header__mark">SNB</span><span class="ofx-site-header__name">Oracle Fusion<br>Transformation</span></a>' +
+        "<a class=\"" + OFX.cx("ofx-site-header__logo", u.organisation === "ITQAN" && "is-itqan") + '\" href="' + OFX.url("home") + '" aria-label="' + e(OFX.t("SNB Oracle Fusion Transformation – Home")) + '"><span class="ofx-site-header__mark">SNB</span><span class="ofx-site-header__name">' + OFX.t("Oracle Fusion<br>Transformation") + '</span></a>' +
         '<div class="ofx-site-header__tools">' +
         (inst.props.showSearch ? '<div class="ofx-site-header__search" role="search">' + OFX.ui.searchBox(inst.id("q"), s.q, "Search news, FAQs, resources…", "search", "ofx-site-header__searchbox") + results + "</div>" : "") +
-        '<div class="ofx-site-header__user" aria-label="Current user"><span class="ofx-site-header__avatar">' + e(u.initials) + '</span><span class="ofx-site-header__who"><span class="ofx-site-header__uname">' + e(u.name) + '</span><span class="ofx-site-header__uorg">' + e(u.organisation + " · " + u.userType) + "</span></span></div>" +
-        '<button type="button" class="ofx-btn ofx-btn--outline ofx-btn--icon ofx-site-header__burger" data-action="menu" aria-label="Open menu" aria-expanded="' + s.menuOpen + '">' + OFX.icon("menu") + "</button>" +
+        (OFX.config().altPages && OFX.config().altPages[here] ? '<a class="ofx-site-header__lang" href="' + e(OFX.config().altPages[here]) + '" lang="' + e(OFX.config().altLang) + '">' + e(OFX.config().altLabel) + "</a>" : "") +
+        '<div class="ofx-site-header__user" aria-label="' + e(OFX.t("Current user")) + '"><span class="ofx-site-header__avatar">' + e(OFX.t(u.initials)) + '</span><span class="ofx-site-header__who"><span class="ofx-site-header__uname">' + e(OFX.t(u.name)) + '</span><span class="ofx-site-header__uorg">' + e(OFX.t(u.organisation) + " · " + OFX.t(u.userType)) + "</span></span></div>" +
+        '<button type="button" class="ofx-btn ofx-btn--outline ofx-btn--icon ofx-site-header__burger" data-action="menu" aria-label="' + e(OFX.t("Open menu")) + '" aria-expanded="' + s.menuOpen + '">' + OFX.icon("menu") + "</button>" +
         "</div></div>" +
-        '<nav class="ofx-site-header__nav" aria-label="Main"><ul class="ofx-site-header__inner ofx-site-header__navlist">' +
+        '<nav class="ofx-site-header__nav" aria-label="' + e(OFX.t("Main")) + '"><ul class="ofx-site-header__inner ofx-site-header__navlist">' +
         primary.map(function (i) { return "<li>" + link(i, "ofx-site-header__navlink") + "</li>"; }).join("") +
         (more.length ? '<li class="ofx-site-header__more"><button type="button" class="' + OFX.cx("ofx-site-header__navlink", moreActive && "is-active") + '" data-action="more" aria-haspopup="true" aria-expanded="' + s.moreOpen + '">More ' + OFX.icon("chevron-down", "ofx-icon--sm") + "</button>" +
           (s.moreOpen ? '<div class="ofx-site-header__dropdown" role="menu">' + more.map(function (i) { return iconLink(i, "ofx-site-header__dropitem"); }).join("") + "</div>" : "") + "</li>" : "") +
         "</ul></nav></header>" +
         // The sheet sits outside .ofx-site-header__bar: its backdrop-filter would trap position:fixed.
-        (s.menuOpen ? '<div class="ofx-site-header__sheet-backdrop" data-action="close-menu"></div><div class="ofx-site-header__sheet" role="dialog" aria-modal="true" aria-label="Menu">' +
-          '<div class="ofx-site-header__sheet-head"><p>Menu</p><button type="button" class="ofx-btn ofx-btn--ghost ofx-btn--icon" data-action="close-menu" aria-label="Close menu">' + OFX.icon("x") + "</button></div>" +
-          '<nav class="ofx-site-header__sheet-nav" aria-label="Mobile">' + items.map(function (i) { return iconLink(i, "ofx-site-header__sheetlink"); }).join("") + "</nav></div>" : "");
+        (s.menuOpen ? '<div class="ofx-site-header__sheet-backdrop" data-action="close-menu"></div><div class="ofx-site-header__sheet" role="dialog" aria-modal="true" aria-label="' + e(OFX.t("Menu")) + '">' +
+          '<div class="ofx-site-header__sheet-head"><p>' + e(OFX.t("Menu")) + '</p><button type="button" class="ofx-btn ofx-btn--ghost ofx-btn--icon" data-action="close-menu" aria-label="' + e(OFX.t("Close menu")) + '">' + OFX.icon("x") + "</button></div>" +
+          '<nav class="ofx-site-header__sheet-nav" aria-label="' + e(OFX.t("Mobile")) + '">' + items.map(function (i) { return iconLink(i, "ofx-site-header__sheetlink"); }).join("") + "</nav></div>" : "");
     },
 
     init: function (inst) {

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الرئيسية – التحول إلى Oracle Fusion</title>
+  <meta name="description" content="المركز المعلوماتي لبرنامج التحول إلى Oracle Fusion في البنك الأهلي السعودي.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&display=swap">
+  <!-- UPDATED home page (copy of index-summary.html; the original is unchanged). Demo page: in SharePoint each data-ofx-component block below is its own web part. -->
+  <link rel="stylesheet" href="core/ofx-core.css">
+  <link rel="stylesheet" href="components/login-gate/login-gate.css">
+  <link rel="stylesheet" href="components/site-header/site-header.css">
+  <link rel="stylesheet" href="components/site-footer/site-footer.css">
+  <link rel="stylesheet" href="components/banner-image/banner-image.css">
+  <link rel="stylesheet" href="components/home-block/home-block.css">
+  <!-- SNB brand theme (scoped to <body class="snb-brand">) -->
+  <link rel="stylesheet" href="core/snb-brand.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap">
+  <link rel="stylesheet" href="core/ofx-rtl.css">
+</head>
+<body class="ofx-demo snb-brand">
+  <div data-ofx-component="login-gate"></div>
+  <div data-ofx-component="site-header" data-ofx-props='{"showSearch": false, "pages": ["about", "training", "champions", "games"]}'></div>
+  <main>
+    <div data-ofx-component="banner-image" data-ofx-props='{"src": "assets/snb/banner-oracle-fusion-ar.jpg", "alt": "برنامج التحول إلى Oracle Fusion في البنك الأهلي السعودي"}'></div>
+    <div class="ofx-demo-container ofx-demo-stack">
+      <div data-ofx-component="home-block" data-ofx-props='{"type": "intro", "eyebrow": "مجموعة البنك الأهلي السعودي · Oracle Fusion", "title": "معاً نصنع الغد", "text": "تنطلق مجموعة البنك الأهلي السعودي في رحلة تحول رقمي طموحة مع Oracle Fusion، وهي منصة حديثة وموحدة صُممت لتجمع بين الموظفين والعمليات والأدوات والبيانات في تجربة واحدة متكاملة."}'></div>
+      <div data-ofx-component="home-block" data-ofx-props='{"type": "tiles", "title": "أبرز المزايا", "items": [{"title": "منصة موحدة لعمليات الأعمال", "icon": "layers"}, {"title": "تعاون أفضل بين مختلف الإدارات", "icon": "users"}, {"title": "رفع الإنتاجية والكفاءة", "icon": "zap"}, {"title": "وصول أفضل إلى المعلومات والرؤى", "icon": "bar-chart-3"}, {"title": "أساس متين للنمو المستقبلي", "icon": "target"}]}'></div>
+      <div data-ofx-component="home-block" data-ofx-props='{"type": "band", "title": "لماذا Oracle Fusion؟", "text": "نعزز الكفاءة والابتكار والنمو. سيساعد Oracle Fusion على تحديث عمليات الأعمال، وتقليل الجهد اليدوي، وتحسين جودة البيانات، وتوفير رؤى في الوقت المناسب لاتخاذ قرارات أفضل."}'></div>
+      <div data-ofx-component="home-block" data-ofx-props='{"type": "linkcards", "title": "محتويات الموقع", "items": [{"title": "عن البرنامج", "text": "نحوّل أسلوب عملنا في مجموعة البنك الأهلي السعودي.", "icon": "info", "page": "about"}, {"title": "الأدلة الإرشادية", "text": "تعلّم واستكشف وانجح من خلال تعليمات مفصلة خطوة بخطوة ومواد مرجعية سريعة.", "icon": "book-open", "page": "training"}, {"title": "سفراء التغيير", "text": "دليلك في رحلة التحول، وجهة الاتصال الموثوقة في مجال عملك.", "icon": "award", "page": "champions"}, {"title": "الألعاب والمسابقات", "text": "تعلّم. شارك. اربح. استمتع بينما تتعرف أكثر على البرنامج.", "icon": "gamepad-2", "page": "games"}]}'></div>
+      <div data-ofx-component="home-block" data-ofx-props='{"type": "phases", "title": "رحلة التحول", "subtitle": "دعم في كل خطوة", "text": "سيتم تطبيق Oracle Fusion على مراحل مع الحفاظ على استمرارية الأعمال.", "items": ["الموارد البشرية", "المالية", "المشتريات", "تجربة العملاء"]}'></div>
+      <div data-ofx-component="home-block" data-ofx-props='{"type": "band", "title": "ما الذي لن يتغير؟", "text": "يظل التزام مجموعة البنك الأهلي السعودي تجاه موظفيها وعملائها وأهداف أعمالها ثابتاً. فهذا التحول يهدف إلى تحسين طريقة عملنا، لا إلى تغيير هويتنا."}'></div>
+    </div>
+  </main>
+  <div data-ofx-component="site-footer" data-ofx-props='{"pages": ["about", "training", "champions", "games"]}' style="margin-top:4rem"></div>
+
+  <script src="core/ofx-config-ar.js"></script>
+  <script src="core/ofx-icons.js"></script>
+  <script src="core/ofx-core.js"></script>
+  <script src="core/ofx-data.js"></script>
+  <script src="core/ofx-data-updated.js"></script>
+  <script src="core/ofx-i18n-ar.js"></script>
+  <script src="core/ofx-services.js"></script>
+  <script src="components/login-gate/login-gate.js"></script>
+  <script src="components/site-header/site-header.js"></script>
+  <script src="components/site-footer/site-footer.js"></script>
+  <script src="components/banner-image/banner-image.js"></script>
+  <script src="components/home-block/home-block.js"></script>
+</body>
+</html>
